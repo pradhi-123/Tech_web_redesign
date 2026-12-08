@@ -6,26 +6,41 @@
   <title>PSG College of Technology — Coimbatore</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            display: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Libre Baskerville"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="/assets/vendor/pannellum.css" />
   <script src="/assets/vendor/pannellum.js"></script>
   <script src="/data.js"></script>
   <style>
     html { scroll-behavior: smooth; }
+    html, body {
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
     body {
       background: linear-gradient(180deg, #EEF2F7 0%, #F8FAFC 45%, #EEF2FF 100%);
       color: #0F172A;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
-    .font-serif-editorial { font-family: 'Newsreader', Georgia, serif; }
-    .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-serif-editorial { font-family: 'Libre Baskerville', Georgia, Cambria, serif; }
+    .font-display { font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif; }
 
     #scrollProgress {
       position: fixed;
       top: 0; left: 0; height: 3px; width: 0%;
-      background: linear-gradient(90deg, #2563EB, #0EA5E9, #F59E0B);
+      background: #143590;
       z-index: 60;
       transition: width 0.08s linear;
     }
@@ -275,14 +290,14 @@
       left: 0; right: 0; bottom: 0;
       opacity: 0;
       transform: translateY(36px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
       pointer-events: none;
     }
     .hero-cap.on { opacity: 1; transform: translateY(0); pointer-events: auto; }
     @keyframes cursorBlink { 0%, 100% { border-color: #FCD34D; } 50% { border-color: transparent; } }
     .hero-type-caret { border-right: 3px solid #FCD34D; padding-right: 3px; animation: cursorBlink 0.7s step-end infinite; }
     .hero-dot { width: 9px; height: 9px; border-radius: 9999px; background: rgba(255,255,255,0.4); transition: all 0.3s ease; cursor: pointer; }
-    .hero-dot.on { background: #FBBF24; transform: scale(1.45); }
+    .hero-dot.on { background: #FFFFFF; transform: scale(1.45); }
     .tour-open { transform: none !important; }
     .cl-card { position: absolute; left: 50%; top: 0; overflow: hidden; border-radius: 14px; background: #fff; box-shadow: 0 14px 30px rgba(11, 37, 69, .16); cursor: pointer; will-change: transform, opacity; backface-visibility: hidden; -webkit-backface-visibility: hidden; contain: layout paint; }
     .cl-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
@@ -298,6 +313,53 @@
     footer.footer-compact .space-y-5 { gap: 0 !important; }
     footer.footer-compact .w-11 { width: 1.65rem !important; height: 1.65rem !important; }
     footer.footer-compact .w-10 { width: 2rem !important; height: 2rem !important; }
+    /* ---- v7 additions ---- */
+    .fd-img { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity 1s ease, transform 1s ease; }
+    .fd-img.on { opacity: .92; transform: none; }
+    .fd-name { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; font-size: 14px; color: #0B2545; line-height: 1.3; text-align: center; }
+    .fd-name.on { opacity: 1; transform: none; }
+    .fd-name span { display: block; padding: 8px 10px; border-top: 3px solid #143590; background: rgba(255, 255, 255, 0.96); border-radius: 0 0 12px 12px; box-shadow: 0 6px 18px rgba(20, 53, 144, 0.08); }
+    @media (max-width: 640px) { .fd-name { font-size: 11px; } .fd-name span { padding: 6px 4px; } }
+
+    html { overflow-anchor: none; }
+    .ft-link { color: rgba(255,255,255,.82); transition: color .2s; text-align: left; cursor: pointer; }
+    .ft-link:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+    .about-ribbon {
+      opacity: 0;
+      transform: translate(64px, -50%);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.35s ease;
+    }
+    .about-ribbon.in-view {
+      opacity: 1;
+      transform: translate(0, -50%);
+    }
+    .about-ribbon:hover {
+      width: 6.2rem;
+      box-shadow: -8px 0 36px rgba(20, 53, 144, 0.42);
+    }
+    footer.site-footer.footer-compact .ft-main { display: none !important; }
+    footer.site-footer.footer-compact { padding: 0 !important; min-height: 0 !important; }
+    footer.site-footer.footer-compact > div.border-t { border-top: 0; }
+    footer.site-footer.footer-compact > div.border-t > div { padding-top: .5rem; padding-bottom: .5rem; }
+    #topNav .nav-item > button { padding-left: .5rem; padding-right: .5rem; }
+    @media (max-width: 1023px) {
+      #hdrRow { flex-wrap: wrap; }
+      #topNav { order: 3; width: 100%; flex: 0 0 100%; overflow-x: auto; border-top: 1px solid #e2e8f0; }
+      #topNav .nav-item { flex: 0 0 auto; }
+      #topNav .nav-drop { display: none !important; }
+    }
+    .jp { flex: 0 0 auto; height: 100%; display: flex; align-items: center; }
+    .jp-intro { width: min(86vw, 520px); }
+    .jp-founder { width: min(90vw, 760px); gap: 2.5rem; }
+    .jp-card { width: min(84vw, 420px); }
+    .jp-founder .crop { position: relative; overflow: hidden; flex: 0 0 auto; width: min(38vw, 300px); aspect-ratio: 230/296; border-radius: 24px; background: radial-gradient(circle at 50% 40%, #fff 0%, #dfe6f5 100%); box-shadow: 0 18px 40px rgba(20,53,144,.18); }
+    .jp-founder .crop img { position: absolute; top: 0; height: 100%; width: auto; max-width: none; }
+    .jp .yr { font-family: 'Libre Baskerville', Georgia, serif; font-weight: 700; color: #143590; line-height: 1; }
+    .jp-card .ph { height: 46%; border-radius: 18px; overflow: hidden; background: #dfe6f5; box-shadow: 0 14px 30px rgba(20,53,144,.16); }
+    .jp-card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #jStick #jArrows { display: flex; }
+    .jp > * { opacity: 1; transform: none; transition: opacity .5s, transform .5s; }
+
   </style>
 </head>
 <body class="antialiased">
@@ -315,47 +377,58 @@
   <div id="scrollProgress"></div>
 
   <!-- FULL-SCREEN SEAMLESS GRADIENT HEADER (No Boxes/Squares — Edge-to-Edge Fit) -->
-  <header class="sticky top-0 z-40 w-full bg-gradient-to-r from-white via-blue-50/95 to-indigo-100/90 backdrop-blur-xl border-b border-blue-200/80 shadow-sm">
-    <div class="w-full flex items-stretch justify-between">
-      <!-- Left: Official Logos -->
-      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 px-4 py-1.5 text-left cursor-pointer shrink-0 border-r border-slate-200/80">
+  <header class="sticky top-0 z-[60] w-full bg-white border-b border-slate-200 shadow-sm">
+    <div id="hdrRow" class="w-full flex items-stretch justify-between">
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 px-4 py-1.5 text-left cursor-pointer shrink-0 border-r border-slate-200">
         <img src="/assets/logo.png" alt="PSG College of Technology Logo" class="h-9 w-auto object-contain" onerror="this.style.display='none'" />
-        <img src="/assets/75years.png" alt="75 Years Platinum Jubilee" class="hidden xl:block h-8 w-auto object-contain pl-2.5 border-l border-slate-300/80" onerror="this.style.display='none'" />
+        <img src="/assets/75years.png" alt="75 Years Platinum Jubilee" class="hidden xl:block h-8 w-auto object-contain pl-2.5 border-l border-slate-300" onerror="this.style.display='none'" />
       </button>
 
-      <!-- Seamless Edge-to-Edge Navigation + Login -->
-      <div class="flex-1 flex items-stretch divide-x divide-slate-200/70">
-        <nav id="topNav" class="flex-1 flex items-stretch divide-x divide-slate-200/70 text-sm font-bold"></nav>
+      <nav id="topNav" class="flex-1 flex items-stretch text-sm font-bold"></nav>
 
-        <!-- Seamless Merged Login Segment -->
+      <!-- Search + Login together -->
+      <div class="flex items-center gap-3 px-4 shrink-0 border-l border-slate-200">
+        <!-- Interactive Live Header Search Bar (Solid Opaque, High Contrast) -->
+        <div id="headerSearchWrap" class="hidden lg:flex items-center relative">
+          <div class="group w-48 xl:w-56 focus-within:w-64 xl:focus-within:w-72 flex items-center gap-2 h-9 px-3.5 rounded-full bg-white border border-slate-300 focus-within:border-[#143590] focus-within:ring-2 focus-within:ring-[#143590]/20 text-xs transition-all duration-300 shadow-sm">
+            <svg class="w-4 h-4 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="headerSearchInput" type="text" autocomplete="off" placeholder="Search depts, portals..." class="w-full bg-transparent text-slate-900 placeholder:text-slate-500 font-medium focus:outline-none text-xs" />
+            <button id="headerSearchClear" type="button" onclick="clearHeaderSearch()" class="hidden w-4 h-4 rounded-full bg-slate-200 hover:bg-blue-100 text-slate-700 hover:text-[#143590] text-[10px] font-bold flex items-center justify-center shrink-0 cursor-pointer">✕</button>
+            <button id="headerSearchKbd" type="button" onclick="openCommand(document.getElementById('headerSearchInput').value)" title="Open Full Search (Ctrl+K)" class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md bg-blue-50 hover:bg-blue-100 text-[#143590] border border-blue-200/90 text-[10px] font-semibold tracking-wide cursor-pointer shrink-0 transition-colors whitespace-nowrap" style="font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;">Ctrl K</button>
+          </div>
+          <!-- Live Instant Dropdown (100% Solid White) -->
+          <div id="headerSearchDrop" class="hidden absolute right-0 top-full mt-2 w-[430px] rounded-2xl bg-white border border-slate-300 shadow-[0_24px_60px_rgba(11,37,69,0.24)] overflow-hidden z-50 page-enter">
+            <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-nowrap items-center gap-1.5 whitespace-nowrap" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;" id="headerSearchChips"></div>
+            <div id="headerSearchResults" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs bg-white"></div>
+            <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
+              <span><kbd class="px-1 py-0.5 rounded bg-white border border-slate-300 text-slate-700">↑↓</kbd> navigate · <kbd class="px-1 py-0.5 rounded bg-white border border-slate-300 text-slate-700">↵</kbd> open</span>
+              <button type="button" onclick="openCommand(document.getElementById('headerSearchInput').value)" class="font-semibold text-[#143590] hover:underline cursor-pointer">Browse All Categories ↗</button>
+            </div>
+          </div>
+        </div>
+        <button onclick="openCommand()" aria-label="Search" title="Search PSG Tech (Ctrl+K)" class="lg:hidden h-9 w-9 rounded-full border border-slate-300 bg-white hover:border-[#143590] text-[#143590] flex items-center justify-center cursor-pointer transition-colors shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+
         <div class="relative flex items-stretch shrink-0" id="loginMenuWrap">
-          <button onclick="toggleLoginMenu()" class="px-6 bg-gradient-to-r from-blue-100/80 to-indigo-200/80 hover:from-blue-600 hover:to-indigo-600 text-[#0B2545] hover:text-white text-sm font-bold flex items-center gap-2 transition-all cursor-pointer">
-            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          <button onclick="toggleLoginMenu()" class="h-9 px-4 rounded-full bg-[#C62828] hover:bg-[#a91f1f] text-white text-sm font-bold flex items-center gap-2 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
             <span>Login</span>
             <svg id="loginCaret" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           </button>
 
-          <div id="loginDropdown" class="hidden absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white/98 backdrop-blur-xl border border-slate-200 shadow-2xl p-3 space-y-2 z-50 page-enter">
-            <button onclick="navigateTo('portal', 'student'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-600 hover:to-indigo-600 text-[#0B2545] hover:text-white text-left transition-all cursor-pointer group">
+          <div id="loginDropdown" class="hidden absolute right-0 top-full mt-3 w-72 rounded-2xl bg-white border border-slate-200 shadow-2xl p-3 space-y-2 z-50 page-enter">
+            <button onclick="navigateTo('portal', 'student'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-[#143590] text-[#143590] hover:text-white text-left transition-all cursor-pointer">
               <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-              <div>
-                <div class="text-sm font-bold leading-tight">Student Portal</div>
-                <div class="text-[11px] opacity-75 mt-0.5">eCampus, StudZone, Mail &amp; Rules</div>
-              </div>
+              <div><div class="text-sm font-bold leading-tight">Student Portal</div><div class="text-[11px] opacity-75 mt-0.5">eCampus, StudZone, Mail &amp; Rules</div></div>
             </button>
-            <button onclick="navigateTo('portal', 'parent'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-500 hover:to-orange-500 text-amber-950 hover:text-white text-left transition-all cursor-pointer group">
+            <button onclick="navigateTo('portal', 'parent'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-[#143590] text-[#143590] hover:text-white text-left transition-all cursor-pointer">
               <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-              <div>
-                <div class="text-sm font-bold leading-tight">Parent Portal</div>
-                <div class="text-[11px] opacity-75 mt-0.5">Ward Attendance, Fees &amp; Holidays</div>
-              </div>
+              <div><div class="text-sm font-bold leading-tight">Parent Portal</div><div class="text-[11px] opacity-75 mt-0.5">Ward Attendance, Fees &amp; Holidays</div></div>
             </button>
-            <button onclick="navigateTo('portal', 'staff'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-500 hover:to-teal-600 text-emerald-950 hover:text-white text-left transition-all cursor-pointer group">
+            <button onclick="navigateTo('portal', 'staff'); toggleLoginMenu(false);" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-xl bg-slate-50 hover:bg-[#143590] text-[#143590] hover:text-white text-left transition-all cursor-pointer">
               <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
-              <div>
-                <div class="text-sm font-bold leading-tight">Staff Intranet</div>
-                <div class="text-[11px] opacity-75 mt-0.5">Service Desk, IDP, BoGS &amp; LAN</div>
-              </div>
+              <div><div class="text-sm font-bold leading-tight">Staff Intranet</div><div class="text-[11px] opacity-75 mt-0.5">Service Desk, IDP, BoGS &amp; LAN</div></div>
             </button>
           </div>
         </div>
@@ -369,7 +442,7 @@
   <div id="homeView">
 
     <!-- BAND 1: CLEAN CINEMATIC FULL-SCREEN VIDEO HERO (Instant Fast Video -> Seamless Crossfade to Official HD Video) -->
-    <section class="hero-stage text-white relative w-full h-[calc(100vh-98px)] min-h-[540px]">
+    <section class="hero-stage text-white relative w-full h-[calc(100vh-56px)] min-h-[540px]">
       <!-- Fast-Loading Gemini Video (Plays Immediately) -->
       <video id="heroVideo" src="/assets/campus_hero.mp4" preload="auto" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover object-center block pointer-events-none" style="filter: contrast(1.08) saturate(1.12) brightness(1.02); transform: translateZ(0);"></video>
       <!-- Official PSG Tech Video (Preloaded on localhost only so tunnels stay fast) -->
@@ -378,7 +451,7 @@
       <div class="absolute inset-0 bg-gradient-to-r from-[#040C18]/72 via-[#061224]/30 to-transparent pointer-events-none"></div>
       <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-25"></canvas>
 
-      <!-- Fixed Top Headline + Auto-Changing Bottom Text & Links -->
+      <!-- Fixed Top Headline + Auto-Changing Bottom Text & Links (4173 Wording + Solid Visible Buttons) -->
       <div class="absolute inset-0 z-10 flex flex-col justify-end px-6 pb-14 md:pb-20 pointer-events-none">
         <div class="max-w-7xl mx-auto w-full">
           <div class="max-w-3xl space-y-5 pointer-events-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.78)]">
@@ -392,9 +465,9 @@
               Becomes Legacy.
             </h1>
 
-            <!-- Auto-Changing Bottom Portion (5s Dynamic Rise + Crossfade Without Scrolling) -->
-            <div class="relative h-[205px] sm:h-[185px]">
-              <!-- Slide 1 (Original Screenshot Portion) -->
+            <!-- Auto-Changing Bottom Portion (8s Dynamic Rise + Crossfade Without Scrolling) -->
+            <div class="relative h-[220px] sm:h-[185px]">
+              <!-- Slide 1 -->
               <div class="hero-cap on space-y-5">
                 <p class="text-xl md:text-2xl text-slate-100 max-w-2xl leading-relaxed font-normal">
                   An autonomous institution in Coimbatore uniting rigorous academics, industrial research, and seven decades of leadership.
@@ -403,16 +476,16 @@
                   <button onclick="navigateTo('cluster', 'admissions')" class="px-6 py-3 rounded-md bg-gradient-to-r from-amber-400 to-amber-300 text-[#0B2545] text-sm font-bold hover:from-amber-300 hover:to-amber-200 transition-all cursor-pointer shadow-xl">
                     Admissions 2026 →
                   </button>
-                  <button onclick="navigateTo('departments')" class="px-6 py-3 rounded-md bg-white/12 backdrop-blur-md border border-white/30 text-white text-sm font-semibold hover:bg-white/22 transition-all cursor-pointer">
+                  <button onclick="navigateTo('departments')" class="px-6 py-3 rounded-md bg-white text-[#0B2545] text-sm font-bold hover:bg-slate-100 transition-all cursor-pointer shadow-xl">
                     Explore 25 Departments
                   </button>
-                  <button onclick="openTour()" class="px-6 py-3 rounded-md bg-sky-500/25 backdrop-blur-md border border-sky-300/45 text-sky-100 text-sm font-semibold hover:bg-sky-500/40 transition-all cursor-pointer">
+                  <button onclick="openTour()" class="px-6 py-3 rounded-md bg-sky-600 text-white text-sm font-bold hover:bg-sky-500 transition-all cursor-pointer shadow-xl">
                     3D Campus Tour →
                   </button>
                 </div>
               </div>
 
-              <!-- Slide 2: Research & COE (matches "Research") -->
+              <!-- Slide 2: Research & COE -->
               <div class="hero-cap space-y-5">
                 <p class="text-xl md:text-2xl text-slate-100 max-w-2xl leading-relaxed font-normal">
                   Research that reaches industry — backed by 18+ Centres of Excellence, NABL-accredited labs, and PSG-STEP.
@@ -424,9 +497,9 @@
                 </div>
               </div>
 
-              <!-- Slide 3: Stats + View Departments (matches "Innovation") -->
+              <!-- Slide 3: Stats + View Departments -->
               <div class="hero-cap space-y-5">
-                <div class="flex flex-nowrap items-baseline gap-5 sm:gap-9 font-serif-editorial whitespace-nowrap overflow-x-auto">
+                <div class="flex flex-wrap items-baseline gap-6 sm:gap-10 font-serif-editorial">
                   <div><span class="text-4xl sm:text-5xl font-semibold text-amber-300">25</span> <span class="text-sm sm:text-lg font-medium text-slate-100 font-sans">Departments</span></div>
                   <div><span class="text-4xl sm:text-5xl font-semibold text-sky-300">18+</span> <span class="text-sm sm:text-lg font-medium text-slate-100 font-sans">Research Centres</span></div>
                   <div><span class="text-4xl sm:text-5xl font-semibold text-white">75+</span> <span class="text-sm sm:text-lg font-medium text-slate-100 font-sans">Years of Legacy</span></div>
@@ -438,7 +511,7 @@
                 </div>
               </div>
 
-              <!-- Slide 4 (Placements & COE InduTech) -->
+              <!-- Slide 4: Placements & COE InduTech -->
               <div class="hero-cap space-y-5">
                 <p class="text-xl md:text-2xl text-slate-100 max-w-2xl leading-relaxed font-normal">
                   Learn with industry — Placement &amp; Training Cell, COE InduTech, and an active global alumni network.
@@ -447,7 +520,7 @@
                   <a href="https://psgtech.edu/placements/index.php" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-md bg-gradient-to-r from-amber-400 to-amber-300 text-[#0B2545] text-sm font-bold hover:from-amber-300 hover:to-amber-200 transition-all shadow-xl">
                     Placements ↗
                   </a>
-                  <a href="https://psgtech.edu/coeindutech/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-md bg-white/12 backdrop-blur-md border border-white/30 text-white text-sm font-semibold hover:bg-white/22 transition-all">
+                  <a href="https://psgtech.edu/coeindutech/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-md bg-white text-[#0B2545] text-sm font-bold hover:bg-slate-100 transition-all shadow-xl">
                     View COE InduTech ↗
                   </a>
                 </div>
@@ -466,21 +539,17 @@
       </div>
     </section>
 
-    <!-- INFINITE DEPARTMENT MARQUEE -->
-    <div class="marquee-wrap bg-[#061224] text-slate-300 border-y border-white/10 py-3.5 overflow-hidden select-none">
-      <div id="marqueeTrack" class="marquee-track items-center gap-6 text-xs font-semibold tracking-widest uppercase"></div>
-    </div>
-
     <!-- BAND 2: BATES-STYLE EDITORIAL STATEMENT + ANIMATED METRICS -->
     <section id="statsSection" class="relative min-h-[calc(100vh-56px)] flex flex-col justify-center bg-white border-b border-slate-200 px-6 py-12 overflow-hidden">
-      <!-- Vertical ABOUT Ribbon (Right) -->
-      <div aria-hidden="true" class="pointer-events-none select-none hidden md:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 w-16 lg:w-20 h-[300px] lg:h-[340px] bg-gradient-to-b from-[#0B2545] via-[#133568] to-[#0B2545] shadow-xl rounded-l-xl">
-        <span class="-rotate-90 text-4xl lg:text-5xl font-display font-extrabold tracking-[0.24em] text-white uppercase whitespace-nowrap">ABOUT</span>
-      </div>
+      <!-- Interactive Animated ABOUT Ribbon (Right) -->
+      <button onclick="navigateTo('cluster','about')" title="Explore About PSG Tech" class="scroll-reveal about-ribbon group hidden md:flex flex-col items-center justify-center gap-3 absolute right-0 top-1/2 w-16 lg:w-20 h-[300px] lg:h-[340px] bg-gradient-to-b from-[#143590] via-[#1D4ED8] to-[#0B2559] shadow-2xl rounded-l-2xl border-y border-l border-sky-300/30 cursor-pointer z-20 overflow-hidden">
+        <span class="absolute inset-0 bg-gradient-to-t from-sky-400/20 via-transparent to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <span class="-rotate-90 text-4xl lg:text-5xl font-display font-extrabold tracking-[0.24em] text-white uppercase whitespace-nowrap relative z-10 group-hover:tracking-[0.28em] transition-all duration-300">ABOUT</span>
+      </button>
       <div class="relative z-10 max-w-7xl mx-auto">
         <div class="max-w-4xl mx-auto text-center space-y-5 scroll-reveal">
           <div class="text-xs font-bold uppercase tracking-[0.22em] text-blue-700">The PSG Tech Distinction</div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif-editorial font-medium text-[#0B2545] leading-[1.18]">
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif-editorial font-medium text-[#143590] leading-[1.18]">
             “Founded in 1951 alongside the PSG Industrial Institute—where classroom theory meets real-world engineering.”
           </h2>
           <p class="text-sm md:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed">
@@ -488,72 +557,102 @@
           </p>
         </div>
 
-        <!-- Centered Founding Brothers Portrait (Resting flush on the top line of the 5 stat boxes) -->
-        <div class="flex justify-center -mt-4 sm:-mt-6 mb-0 pointer-events-none select-none">
-          <img src="/assets/psg_founders.png" alt="PSG Founding Brothers" class="w-[380px] sm:w-[540px] md:w-[660px] lg:w-[740px] h-auto opacity-75 mix-blend-multiply block" />
+        <!-- Founding brothers: appear on scroll, names one by one -->
+        <div id="founders" class="flex flex-col items-center -mt-2 mb-6 select-none">
+          <div class="relative w-full max-w-[820px]">
+            <img src="/assets/psg_founders.png" alt="PSG Founding Brothers" class="fd-img w-full h-auto mix-blend-multiply block" />
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 px-[6%] sm:px-[8%] -mt-1 relative z-10">
+              <div class="fd-name"><span></span></div>
+              <div class="fd-name"><span></span></div>
+              <div class="fd-name"><span></span></div>
+              <div class="fd-name"><span></span></div>
+            </div>
+          </div>
         </div>
-
-        <div class="relative z-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
-          <button onclick="navigateTo('cluster', 'about')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-[#0B2545] bg-gradient-to-b from-slate-50 to-white text-center cursor-pointer group flex flex-col justify-between">
+        <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+          <button onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-[#143590] bg-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 0ms">
             <div>
-              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-[#0B2545] tabular-nums">
-                <span class="count-up" data-target="1951" data-start="1900">1900</span>
-              </div>
+              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-[#143590] tabular-nums"><span class="count-up" data-target="1951" data-start="1900">1900</span></div>
               <div class="text-xs font-bold uppercase tracking-widest text-slate-700 mt-3">Founded</div>
               <div class="text-xs text-slate-500 mt-1">PSG &amp; Sons' Charities</div>
             </div>
-            <span class="mt-4 inline-block text-xs font-bold text-[#0B2545] group-hover:translate-x-1 transition-transform">About us →</span>
+            <span class="mt-4 inline-block text-xs font-bold text-[#143590] group-hover:translate-x-1 transition-transform">Our journey →</span>
           </button>
-
-          <button onclick="navigateTo('departments')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-blue-600 bg-gradient-to-b from-blue-50/50 to-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 80ms">
+          <button onclick="navigateTo('cluster', 'research')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-[#143590] bg-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 80ms">
             <div>
-              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-blue-700 tabular-nums">
-                <span class="count-up" data-target="25" data-start="0">0</span>
-              </div>
-              <div class="text-xs font-bold uppercase tracking-widest text-slate-700 mt-3">Departments</div>
-              <div class="text-xs text-slate-500 mt-1">Engineering, Science &amp; MBA</div>
-            </div>
-            <span class="mt-4 inline-block text-xs font-bold text-blue-700 group-hover:translate-x-1 transition-transform">See departments →</span>
-          </button>
-
-          <button onclick="navigateTo('cluster', 'research')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-teal-600 bg-gradient-to-b from-teal-50/50 to-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 160ms">
-            <div>
-              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-teal-700 tabular-nums">
-                <span class="count-up" data-target="18" data-start="0">0</span>+
-              </div>
+              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-[#143590] tabular-nums"><span class="count-up" data-target="18" data-start="0">0</span>+</div>
               <div class="text-xs font-bold uppercase tracking-widest text-slate-700 mt-3">Research Centres</div>
               <div class="text-xs text-slate-500 mt-1">AI, Nano, Robotics &amp; STEP</div>
             </div>
-            <span class="mt-4 inline-block text-xs font-bold text-teal-700 group-hover:translate-x-1 transition-transform">See research →</span>
+            <span class="mt-4 inline-block text-xs font-bold text-[#143590] group-hover:translate-x-1 transition-transform">See research →</span>
           </button>
-
-          <button onclick="navigateTo('cluster', 'quality')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-amber-500 bg-gradient-to-b from-amber-50/50 to-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 240ms">
+          <button onclick="navigateTo('cluster', 'quality')" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-[#143590] bg-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 160ms">
             <div>
-              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-amber-700 tabular-nums">
-                <span class="count-up" data-target="75" data-start="0">0</span>+
-              </div>
+              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-[#143590] tabular-nums"><span class="count-up" data-target="75" data-start="0">0</span>+</div>
               <div class="text-xs font-bold uppercase tracking-widest text-slate-700 mt-3">Years of Legacy</div>
               <div class="text-xs text-slate-500 mt-1">NAAC • NBA • NIRF Ranked</div>
             </div>
-            <span class="mt-4 inline-block text-xs font-bold text-amber-700 group-hover:translate-x-1 transition-transform">Accreditations →</span>
+            <span class="mt-4 inline-block text-xs font-bold text-[#143590] group-hover:translate-x-1 transition-transform">Accreditations →</span>
           </button>
-
-          <button onclick="openTour()" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-indigo-600 bg-gradient-to-b from-indigo-50/50 to-white text-center cursor-pointer group flex flex-col justify-between col-span-2 md:col-span-1" style="transition-delay: 320ms">
+          <button onclick="openTour()" class="scroll-reveal glass-card tilt-card p-6 border-t-4 border-t-[#143590] bg-white text-center cursor-pointer group flex flex-col justify-between" style="transition-delay: 240ms">
             <div>
-              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-indigo-700 tabular-nums">
-                <span class="count-up" data-target="7" data-start="0">0</span>+
-              </div>
+              <div class="text-4xl md:text-5xl font-serif-editorial font-bold text-[#143590] tabular-nums"><span class="count-up" data-target="7" data-start="0">0</span>+</div>
               <div class="text-xs font-bold uppercase tracking-widest text-slate-700 mt-3">Campus Views</div>
               <div class="text-xs text-slate-500 mt-1">Virtual campus tour</div>
             </div>
-            <span class="mt-4 inline-block text-xs font-bold text-indigo-700 group-hover:translate-x-1 transition-transform">Start the tour →</span>
+            <span class="mt-4 inline-block text-xs font-bold text-[#143590] group-hover:translate-x-1 transition-transform">Start the tour →</span>
           </button>
         </div>
       </div>
     </section>
 
+    <!-- OUR JOURNEY: exact original size & layout, auto-rotating without scroll-pinning -->
+    <section id="journey" class="relative bg-[#F3F6FC] border-y border-slate-200 overflow-hidden">
+      <div id="jStick" class="relative overflow-hidden" style="height:calc(100vh - 56px)">
+        <div class="absolute top-0 inset-x-0 z-20 px-6 pt-6 flex items-end justify-between gap-4 pointer-events-none">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-[0.22em] text-[#143590]">Our Journey</div>
+            <h2 class="text-2xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">From 1926 to the Platinum Jubilee</h2>
+          </div>
+          <div id="jArrows" class="flex gap-2 pointer-events-auto">
+            <button onclick="journeyNudge(-1)" aria-label="Previous" class="w-10 h-10 rounded-full bg-white border border-slate-300 text-[#143590] font-bold cursor-pointer hover:border-[#143590]">←</button>
+            <button onclick="journeyNudge(1)" aria-label="Next" class="w-10 h-10 rounded-full bg-[#143590] text-white font-bold cursor-pointer">→</button>
+          </div>
+        </div>
+        <div id="jScroller" class="absolute inset-0 pt-28 pb-10">
+          <div id="jTrack" class="flex items-stretch gap-8 h-full pl-6 md:pl-16 pr-16 will-change-transform" style="transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);"></div>
+        </div>
+        <div class="absolute bottom-0 inset-x-0 h-1.5 bg-slate-200 z-20"><div id="jBar" class="h-full bg-[#143590] transition-all duration-700" style="width:0"></div></div>
+      </div>
+    </section>
+
+    <!-- STUDENT ACHIEVEMENTS -->
+    <section class="px-6 pt-14 pb-10 max-w-7xl mx-auto">
+      <div class="scroll-reveal flex flex-wrap items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-[0.22em] text-[#143590]">Our students</div>
+          <h2 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">Achievements that carry the legacy forward</h2>
+        </div>
+        <a href="https://platinum.psgtech.ac.in/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-[#143590] hover:bg-[#0f2a73] text-white text-sm font-bold">Visit the Platinum Jubilee site ↗</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <a href="https://psgtech.edu/Report-RC2026.php" target="_blank" rel="noopener noreferrer" class="scroll-reveal group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-shadow">
+          <div class="h-44 overflow-hidden"><img src="/assets/rc2026.jpg" alt="Research Conclave 2026" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/></div>
+          <div class="p-5"><div class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Research</div><div class="font-semibold text-[#143590] mt-1">Research Conclave 2026</div></div>
+        </a>
+        <a href="https://psgtech.edu/files/general/IISF-Report.pdf" target="_blank" rel="noopener noreferrer" class="scroll-reveal group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-shadow" style="transition-delay:80ms">
+          <div class="h-44 overflow-hidden"><img src="/assets/interactive.jpg" alt="Students at a hackathon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/></div>
+          <div class="p-5"><div class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Hackathon</div><div class="font-semibold text-[#143590] mt-1">PSG Tech triumphs at IISF Space India Hackathon 2023</div></div>
+        </a>
+        <a href="https://psgtech.edu/files/general/yogaday2026Report.pdf" target="_blank" rel="noopener noreferrer" class="scroll-reveal group rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-sm hover:shadow-xl transition-shadow" style="transition-delay:160ms">
+          <div class="h-44 overflow-hidden"><img src="/assets/yoga_day.jpg" alt="International Day of Yoga" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"/></div>
+          <div class="p-5"><div class="text-[11px] font-bold uppercase tracking-widest text-slate-500">Campus life</div><div class="font-semibold text-[#143590] mt-1">International Day of Yoga 2026</div></div>
+        </a>
+      </div>
+    </section>
+
     <!-- COFFEE-STAINED ORGANIC BURNT-EDGE CAMPUS NOTICE BOARD -->
-    <section class="min-h-[calc(100vh-56px)] flex flex-col justify-center px-6 py-10 max-w-7xl mx-auto">
+    <section class="px-6 pt-8 pb-8 max-w-7xl mx-auto">
       <div class="scroll-reveal relative p-8 sm:p-11">
         <!-- Organic Coffee-Stained Burnt-Edge Board Layer (Behind Cards) -->
         <div class="burnt-board-bg absolute inset-0 rounded-2xl pointer-events-none"></div>
@@ -578,12 +677,12 @@
     </section>
 
     <!-- ROTATING 3D POP-UP GALLERY + TRANSITION WRITING -->
-    <section class="relative w-full min-h-[calc(100vh-56px)] flex flex-col justify-center overflow-hidden" style="background: linear-gradient(180deg, transparent 0%, rgba(219, 234, 254, 0.58) 18%, rgba(224, 231, 255, 0.65) 82%, transparent 100%);">
+    <section class="relative w-full py-10 overflow-hidden" style="background: linear-gradient(180deg, transparent 0%, rgba(219, 234, 254, 0.58) 18%, rgba(224, 231, 255, 0.65) 82%, transparent 100%);">
       <!-- Soft Ambient Blue Radial Glows -->
       <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-sky-300/20 blur-3xl"></div>
       <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-blue-400/15 blur-3xl"></div>
 
-      <div class="relative max-w-7xl mx-auto px-6 pt-4 pb-16 space-y-16">
+      <div class="relative max-w-7xl mx-auto px-6 pt-2 pb-10 space-y-12">
         <!-- Faint Flanking Heritage Logos Behind 3D Gallery Stage -->
         <img src="/assets/psg_crest.png" alt="" aria-hidden="true" class="pointer-events-none select-none hidden lg:block absolute left-4 top-[58%] -translate-y-1/2 w-[230px] h-auto opacity-[0.12] mix-blend-multiply" style="image-rendering: -webkit-optimize-contrast; filter: contrast(1.12);" />
         <img src="/assets/75years.png" alt="" aria-hidden="true" class="pointer-events-none select-none hidden lg:block absolute right-4 top-[58%] -translate-y-1/2 w-[240px] h-auto opacity-[0.13] mix-blend-multiply" />
@@ -591,13 +690,13 @@
         <div class="relative z-10 flex flex-wrap items-end justify-between gap-4 scroll-reveal">
           <div>
             <div class="text-sm font-extrabold uppercase tracking-[0.2em] text-blue-700">Academic Ecosystem</div>
-            <h2 class="text-4xl md:text-5xl font-serif-editorial font-semibold text-[#0B2545] mt-1.5">Explore PSG College of Technology</h2>
+            <h2 class="text-4xl md:text-5xl font-serif-editorial font-semibold text-[#143590] mt-1.5">Explore PSG College of Technology</h2>
           </div>
           <div class="flex flex-col items-end gap-2">
-            <button onclick="openTour()" class="w-full px-5 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#133868] text-white text-sm md:text-base font-bold cursor-pointer shadow-sm">3D Campus Tour →</button>
+            <button onclick="openTour()" class="w-full px-5 py-2.5 rounded-xl bg-[#143590] hover:bg-[#0f2a73] text-white text-sm md:text-base font-bold cursor-pointer shadow-sm">3D Campus Tour →</button>
             <div class="flex items-center gap-2">
-              <button onclick="rotateEco(-1)" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0B2545] text-sm font-bold text-[#0B2545] cursor-pointer shadow-sm">← Prev</button>
-              <button onclick="rotateEco(1)" class="px-4 py-2 rounded-xl bg-[#0B2545] text-white hover:bg-blue-700 text-sm font-bold cursor-pointer shadow-sm">Next →</button>
+              <button onclick="rotateEco(-1)" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#143590] text-sm font-bold text-[#143590] cursor-pointer shadow-sm">← Prev</button>
+              <button onclick="rotateEco(1)" class="px-4 py-2 rounded-xl bg-[#143590] text-white hover:bg-blue-700 text-sm font-bold cursor-pointer shadow-sm">Next →</button>
             </div>
           </div>
         </div>
@@ -607,25 +706,8 @@
       </div>
     </section>
 
-    <!-- LIGHT-TECH 25-DEPARTMENT MATRIX (Full-Width Single-Viewport Fit) -->
-    <section class="min-h-[calc(100vh-56px)] flex flex-col justify-center px-3 sm:px-5 py-6 w-full max-w-[1600px] mx-auto">
-      <div class="scroll-reveal rounded-3xl p-4 md:p-5 bg-gradient-to-br from-white via-sky-50/75 to-indigo-50/60 text-[#0B2545] shadow-xl border border-slate-200/90 relative overflow-hidden" style="background-image: radial-gradient(circle at 15% 18%, rgba(14,165,233,0.10), transparent 42%), radial-gradient(circle at 85% 82%, rgba(139,92,246,0.09), transparent 45%), linear-gradient(to right, rgba(14,165,233,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(14,165,233,0.05) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;">
-        <!-- Header & Filter Pills -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
-          <div>
-            <div class="text-[10px] font-bold uppercase tracking-[0.22em] text-blue-700">PSG College of Technology — Departments</div>
-            <h2 class="text-xl md:text-2xl font-display font-bold text-[#0B2545]">All 25 Academic Departments</h2>
-          </div>
-          <div id="homeDeptTabs" class="flex flex-wrap gap-1.5"></div>
-        </div>
-
-        <!-- 2-Column Reference Layout: Engineering (Left) + Science & Other (Right) -->
-        <div id="deptMatrixContainer" class="pt-3.5"></div>
-      </div>
-    </section>
-
     <!-- BAND 4: DEEP NAVY PRESTIGE BAND (Research & Global Impact) -->
-    <section class="bg-gradient-to-br from-[#061224] via-[#0B2545] to-[#0F2B52] text-white px-6 py-16 border-y border-white/10">
+    <section class="bg-gradient-to-br from-[#061224] via-[#143590] to-[#0F2B52] text-white px-6 py-16 border-y border-white/10">
       <div class="max-w-7xl mx-auto scroll-reveal grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-5 rounded-2xl overflow-hidden shadow-2xl border border-white/20 h-72 md:h-80">
           <img src="/assets/rc2026.jpg" alt="Research Conclave 2026" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
@@ -638,13 +720,13 @@
           <p class="text-sm md:text-base text-slate-300 leading-relaxed">
             Backed by 18+ Centres of Excellence, NABL-accredited testing labs, global MoUs, and PSG-STEP—empowering faculty and student researchers to solve real industrial challenges.
           </p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-xs">
-            <a href="https://aiconsortium.psgtech.ac.in/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all">PSG-AI Consortium ↗</a>
-            <a href="https://psgtech.edu/coeindutech/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all">COE InduTech ↗</a>
-            <a href="https://psgtech.edu/Nano/Home.html" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all">Nanotechnology ↗</a>
-            <a href="http://www.psgstep.org/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-amber-300 font-semibold text-amber-200 transition-all">PSG-STEP ↗</a>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 text-[13px]" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+            <a href="https://aiconsortium.psgtech.ac.in/" target="_blank" rel="noopener noreferrer" class="px-3 py-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all whitespace-nowrap flex items-center justify-between gap-1"><span>PSG-AI Consortium</span><span>↗</span></a>
+            <a href="https://psgtech.edu/coeindutech/" target="_blank" rel="noopener noreferrer" class="px-3 py-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all whitespace-nowrap flex items-center justify-between gap-1"><span>COE InduTech</span><span>↗</span></a>
+            <a href="https://psgtech.edu/Nano/Home.html" target="_blank" rel="noopener noreferrer" class="px-3 py-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-sky-300 font-semibold text-white transition-all whitespace-nowrap flex items-center justify-between gap-1"><span>Nanotechnology</span><span>↗</span></a>
+            <a href="http://www.psgstep.org/" target="_blank" rel="noopener noreferrer" class="px-3 py-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 hover:border-amber-300 font-semibold text-amber-200 transition-all whitespace-nowrap flex items-center justify-between gap-1"><span>PSG-STEP</span><span>↗</span></a>
           </div>
-          <button onclick="navigateTo('cluster', 'research')" class="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-sky-300 hover:text-white hover:underline cursor-pointer">
+          <button onclick="navigateTo('cluster', 'research')" class="inline-flex items-center gap-2 pt-2 text-base font-semibold tracking-wide text-sky-300 hover:text-white hover:underline cursor-pointer" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
             Explore All 18 Research Centres &amp; MoUs →
           </button>
         </div>
@@ -652,26 +734,26 @@
     </section>
 
     <!-- CAMPUS LIFE: curved carousel driven by arrows, swipe, drag and clicks (decoupled from page scroll) -->
-    <section id="campusLife" class="relative h-[calc(100vh-56px)] min-h-[560px] bg-[#F3F6FC] border-t border-slate-200 overflow-hidden">
+    <section id="campusLife" class="relative z-10 h-[calc(100vh-56px)] min-h-[560px] bg-[#F3F6FC] border-t border-slate-200 overflow-hidden" style="isolation: isolate;">
         <div class="relative z-20 max-w-7xl mx-auto px-6 pt-8 flex items-end justify-between gap-4">
           <div>
-            <div class="text-xs font-bold uppercase tracking-widest text-[#0B2545]">Campus Chronicle</div>
-            <h2 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545] mt-1">Life, Events &amp; Highlights</h2>
+            <div class="text-xs font-bold uppercase tracking-widest text-[#143590]">Campus Chronicle</div>
+            <h2 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">Life, Events &amp; Highlights</h2>
           </div>
-          <button onclick="navigateTo('events')" class="text-sm font-bold text-[#0B2545] hover:underline cursor-pointer whitespace-nowrap">View Full Events Archive →</button>
+          <button onclick="navigateTo('events')" class="text-sm font-bold text-[#143590] hover:underline cursor-pointer whitespace-nowrap">View Full Events Archive →</button>
         </div>
         <img src="/assets/psg_diamond.png" alt="" aria-hidden="true" class="pointer-events-none select-none absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] md:w-[780px] h-auto opacity-[0.075] mix-blend-multiply" />
         <div id="clStage" class="absolute inset-0 overflow-hidden select-none" style="touch-action: pan-y;"><div id="clCards"></div></div>
         <div class="absolute left-0 right-0 bottom-0 z-20 px-6 pb-10 sm:pb-12 pt-16 text-center pointer-events-none" style="background: linear-gradient(to top, #F3F6FC 58%, rgba(243,246,252,0));">
           <div id="clCap" class="transition-opacity duration-300">
-            <span id="clTag" class="inline-block px-4 py-1 rounded-full bg-[#0B2545] text-white text-xs font-bold uppercase tracking-wider"></span>
-            <div id="clTitle" class="mt-2.5 text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545]"></div>
-            <a id="clLink" href="#" target="_blank" rel="noopener noreferrer" class="pointer-events-auto inline-block mt-1.5 text-base md:text-lg font-semibold text-blue-700 underline underline-offset-4">Read Report ↗</a>
+            <span id="clTag" class="inline-block px-4 py-1.5 rounded-full bg-[#143590] text-white text-xs sm:text-sm font-bold uppercase tracking-wider"></span>
+            <div id="clTitle" class="mt-2.5 text-3xl md:text-5xl font-serif-editorial font-semibold text-[#143590]"></div>
+            <a id="clLink" href="#" target="_blank" rel="noopener noreferrer" class="pointer-events-auto inline-block mt-2 text-lg md:text-xl font-bold text-blue-700 underline underline-offset-4">Read Report ↗</a>
           </div>
           <div class="mt-3 flex items-center justify-center gap-4 pointer-events-auto">
-            <button onclick="clStep(-1)" class="w-10 h-10 rounded-full border border-[#0B2545] text-[#0B2545] hover:bg-[#0B2545] hover:text-white text-xl cursor-pointer transition-colors" aria-label="Previous">‹</button>
+            <button onclick="clStep(-1)" class="w-10 h-10 rounded-full border border-[#143590] text-[#143590] hover:bg-[#143590] hover:text-white text-xl cursor-pointer transition-colors" aria-label="Previous">‹</button>
             <span id="clCount" class="text-sm font-semibold text-slate-600 tabular-nums w-14"></span>
-            <button onclick="clStep(1)" class="w-10 h-10 rounded-full border border-[#0B2545] text-[#0B2545] hover:bg-[#0B2545] hover:text-white text-xl cursor-pointer transition-colors" aria-label="Next">›</button>
+            <button onclick="clStep(1)" class="w-10 h-10 rounded-full border border-[#143590] text-[#143590] hover:bg-[#143590] hover:text-white text-xl cursor-pointer transition-colors" aria-label="Next">›</button>
           </div>
         </div>
     </section>
@@ -681,14 +763,14 @@
   <!-- ========================================================= -->
   <!-- VIEW 2: FULL-PAGE GLASS SUBVIEWS (Consistent Across Site) -->
   <!-- ========================================================= -->
-  <div id="subpageView" class="hidden min-h-[75vh] px-6 py-10 max-w-7xl mx-auto page-enter">
+  <div id="subpageView" class="hidden min-h-[75vh] px-6 py-8 max-w-[1520px] mx-auto page-enter">
     <div id="subpageContent"></div>
   </div>
 
   <!-- ========================================================= -->
   <!-- VIEW 3: CREATIVE PORTAL LOGIN (Crisp Vector Sky Crystal + Left Card + Right Heritage Building) -->
   <!-- ========================================================= -->
-  <div id="portalView" class="hidden flex-1 min-h-0 text-[#0B2545] relative flex flex-col justify-between overflow-hidden page-enter" style="background: linear-gradient(135deg, #F0F7FF 0%, #D9EEFC 45%, #E7F3FD 75%, #CBE5FA 100%);">
+  <div id="portalView" class="hidden flex-1 min-h-0 text-[#143590] relative flex flex-col justify-between overflow-hidden page-enter" style="background: linear-gradient(135deg, #F0F7FF 0%, #D9EEFC 45%, #E7F3FD 75%, #CBE5FA 100%);">
     <!-- Crisp Vector Low-Poly Crystal Facets + Faint Heritage Geometric Designs Backdrop -->
     <svg id="portalBgSvg" aria-hidden="true" class="pointer-events-none select-none absolute inset-0 w-full h-full opacity-70" preserveAspectRatio="none" viewBox="0 0 1440 800">
       <polygon class="portal-poly-1" points="0,0 420,0 260,340 0,240" fill="#FFFFFF" fill-opacity="0.45"/>
@@ -701,7 +783,7 @@
       <polygon class="portal-poly-2" points="160,640 540,620 460,800 0,800" fill="#BAE6FD" fill-opacity="0.35"/>
       <polygon class="portal-poly-3" points="540,620 980,580 1180,800 460,800" fill="#E0F2FE" fill-opacity="0.4"/>
       <!-- Faint Architectural Wireframe Lines & Concentric Heritage Arcs -->
-      <g id="portalBgLines" stroke="#0B2545" stroke-opacity="0.06" stroke-width="1" fill="none">
+      <g id="portalBgLines" stroke="#143590" stroke-opacity="0.06" stroke-width="1" fill="none">
         <circle cx="980" cy="400" r="240"/>
         <circle cx="980" cy="400" r="360"/>
         <circle cx="240" cy="420" r="190" stroke-dasharray="6 6"/>
@@ -720,7 +802,7 @@
 
     <!-- Minimal Top Bar (No Navbar) -->
     <div class="relative z-20 max-w-[1440px] mx-auto w-full px-6 lg:px-10 pt-3 flex items-center justify-between gap-4 shrink-0">
-      <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-xs font-semibold text-[#0B2545] shadow-sm cursor-pointer transition-all">
+      <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-200 text-xs font-semibold text-[#143590] shadow-sm cursor-pointer transition-all">
         <span>←</span><span>Back to Home</span>
       </button>
     </div>
@@ -730,17 +812,17 @@
       <!-- Left: Heritage Logos + Editorial Title + Larger Login Card -->
       <div class="lg:col-span-5 flex flex-col justify-start space-y-2">
         <!-- PSG & Sons' Charities Header Strip on Left (Higher & Separated) -->
-        <div class="w-full max-w-[540px] flex items-center justify-between gap-2.5 pb-3 border-b border-[#0B2545]/10 select-none">
+        <div class="w-full max-w-[540px] flex items-center justify-between gap-2.5 pb-3 border-b border-[#143590]/10 select-none">
           <img src="/assets/psg_crest.png" alt="PSG Crest" class="h-14 w-auto object-contain mix-blend-multiply shrink-0" style="filter: contrast(1.08);" />
           <div class="text-center min-w-0">
-            <div id="portalRightTitle" class="text-xl sm:text-[26px] font-serif-editorial font-semibold tracking-wide text-[#0B2545] leading-tight whitespace-nowrap">PSG &amp; Sons' Charities</div>
-            <div class="text-xs font-serif-editorial italic text-slate-600 tracking-wide">Coimbatore • <span id="portalSinceLabel" class="not-italic font-sans font-bold text-[#0B2545]">Since 1926</span></div>
+            <div id="portalRightTitle" class="text-xl sm:text-[26px] font-serif-editorial font-semibold tracking-wide text-[#143590] leading-tight whitespace-nowrap">PSG &amp; Sons' Charities</div>
+            <div class="text-xs font-serif-editorial italic text-slate-600 tracking-wide">Coimbatore • <span id="portalSinceLabel" class="not-italic font-sans font-bold text-[#143590]">Since 1926</span></div>
           </div>
           <img src="/assets/psg_diamond.png" alt="PSG Diamond" class="h-12 w-auto object-contain mix-blend-multiply shrink-0" style="filter: contrast(1.08);" />
         </div>
 
         <div class="space-y-0.5 pt-4">
-          <div id="portalLeftTitle" class="text-lg sm:text-xl font-serif-editorial font-semibold text-[#0B2545] tracking-tight">PSG College of Technology</div>
+          <div id="portalLeftTitle" class="text-lg sm:text-xl font-serif-editorial font-semibold text-[#143590] tracking-tight">PSG College of Technology</div>
           <div id="portalLeftSub" class="text-[10px] uppercase tracking-[0.24em] text-blue-800/80 font-bold">Knowledge and Service • Est. 1951</div>
         </div>
         <main id="portalContent" class="w-full max-w-[520px]"></main>
@@ -751,162 +833,103 @@
     </div>
   </div>
 
-  <!-- ELEGANT MIDNIGHT-NAVY & CHAMPAGNE-GOLD FOOTER -->
-  <footer class="relative min-h-[calc(100vh-56px)] flex flex-col justify-between bg-[#0C172B] text-slate-300 px-6 pt-16 pb-10 text-sm border-t border-[#D4AF37]/25 overflow-hidden" style="background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 46px 46px;">
-    <div class="max-w-5xl mx-auto w-full my-auto text-center space-y-6">
-      <!-- Top Eyebrow -->
-      <div class="footer-full-only flex items-center justify-center gap-4">
-        <span class="h-px w-12 bg-[#D4AF37]/40"></span>
-        <span class="text-xs font-semibold uppercase tracking-[0.28em] text-[#D4AF37]/85">Get In Touch</span>
-        <span class="h-px w-12 bg-[#D4AF37]/40"></span>
-      </div>
-
-      <!-- Gold Editorial Heading -->
-      <h2 class="footer-full-only text-4xl sm:text-5xl font-serif-editorial tracking-wide text-white uppercase">
-        Contact <span class="text-[#D4AF37]">Our Team</span>
-      </h2>
-      <div class="footer-full-only flex justify-center"><span class="w-2 h-2 rotate-45 bg-[#D4AF37]"></span></div>
-      <p class="footer-full-only text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-        Reach out to PSG College of Technology for admissions, research collaborations, campus visits, and institutional inquiries.
-      </p>
-
-      <!-- 3 Gold-Bordered Contact Cards -->
-      <div class="footer-cards-grid grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-        <div class="footer-full-only border border-white/25 hover:border-[#D4AF37]/75 bg-white/[0.02] p-8 flex flex-col items-center justify-center gap-3.5 transition-colors">
-          <div class="w-11 h-11 border border-white/15 bg-white/[0.04] flex items-center justify-center text-[#D4AF37]">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
-          </div>
-          <div class="text-xs sm:text-sm font-serif-editorial font-semibold uppercase tracking-[0.2em] text-slate-100 mt-1">Office Address</div>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            PSG College of Technology<br />
-            Avinashi Road, Peelamedu<br />
-            Coimbatore 641004, Tamil Nadu
-          </p>
-          <div class="flex items-center gap-3 mt-1">
-            <a href="https://psgtech.edu/files/Campus-Map.jpg" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-[#D4AF37] hover:underline">Campus Map ↗</a>
-            <span class="text-[#D4AF37]/40">•</span>
-            <a href="https://maps.google.com/?q=PSG+College+of+Technology+Peelamedu+Coimbatore" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-[#D4AF37] hover:underline">Directions ↗</a>
+  <footer class="site-footer relative text-white text-[15px] overflow-hidden" style="background-color:#0B2252; background-image: linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px), radial-gradient(circle at 15% 20%, rgba(56,189,248,0.16), transparent 48%), radial-gradient(circle at 85% 80%, rgba(37,99,235,0.22), transparent 50%), linear-gradient(160deg, #091B42 0%, #102C6B 55%, #143590 100%); background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%, 100% 100%; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;">
+    <i class="hidden"></i>
+    <div class="ft-main w-full max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 pt-14 pb-12 flex flex-col md:flex-row md:items-start md:justify-between gap-10 lg:gap-12">
+      <div class="w-full md:w-[300px] lg:w-[320px] shrink-0 space-y-5">
+        <div class="relative rounded-2xl overflow-hidden border border-sky-300/35 shadow-2xl w-full group">
+          <img src="/assets/psg_building_crisp.jpg" alt="PSG College of Technology main building" class="w-full h-40 object-cover block group-hover:scale-105 transition-transform duration-700"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#091B42]/80 via-transparent to-transparent"></div>
+          <div class="absolute top-3 left-3 bg-white rounded-lg px-3 py-1.5 shadow-md"><img src="/assets/logo.png" alt="PSG College of Technology" class="h-8 w-auto object-contain" onerror="this.style.display='none'"/></div>
+          <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-semibold text-sky-100 whitespace-nowrap">
+            <span>Est. 1951 • Peelamedu</span>
+            <span class="px-2 py-0.5 rounded bg-[#091B42]/85 border border-sky-300/40 text-sky-300 shrink-0">75+ Years</span>
           </div>
         </div>
-
-        <div class="border border-white/25 hover:border-[#D4AF37]/75 bg-white/[0.02] p-8 flex flex-col items-center justify-center gap-3.5 transition-colors">
-          <div class="w-11 h-11 border border-white/15 bg-white/[0.04] flex items-center justify-center text-[#D4AF37]">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </div>
-          <div class="text-xs sm:text-sm font-serif-editorial font-semibold uppercase tracking-[0.2em] text-slate-100 mt-1">Email</div>
-          <div class="flex flex-col items-center gap-1 text-sm text-slate-300 leading-relaxed">
-            <a href="mailto:principal@psgtech.ac.in" class="hover:text-[#D4AF37] underline-offset-4 hover:underline transition-colors">principal@psgtech.ac.in</a>
-          </div>
-        </div>
-
-        <div class="border border-white/25 hover:border-[#D4AF37]/75 bg-white/[0.02] p-8 flex flex-col items-center justify-center gap-3.5 transition-colors">
-          <div class="w-11 h-11 border border-white/15 bg-white/[0.04] flex items-center justify-center text-[#D4AF37]">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-          </div>
-          <div class="text-xs sm:text-sm font-serif-editorial font-semibold uppercase tracking-[0.2em] text-slate-100 mt-1">Phone</div>
-          <div class="flex flex-col items-center gap-1 text-sm text-slate-300 leading-relaxed">
-            <a href="tel:+914222572177" class="hover:text-[#D4AF37] underline-offset-4 hover:underline transition-colors">+91 422 257 2177</a>
-          </div>
+        <p class="text-blue-100/85 leading-relaxed text-sm">An autonomous institution in Coimbatore under <span class="text-sky-300 font-semibold">PSG &amp; Sons' Charities</span>. Seventy-five years of engineering excellence.</p>
+        <div class="flex items-center gap-2.5">
+          <a href="https://www.linkedin.com/school/psg-college-of-technology/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-9 h-9 rounded-lg bg-white/10 border border-sky-300/30 text-sky-200 hover:bg-sky-400 hover:text-[#091B42] flex items-center justify-center transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14M8.34 18.34V10H5.67v8.34h2.67M7 8.8a1.55 1.55 0 100-3.1 1.55 1.55 0 000 3.1m11.34 9.54v-4.57c0-2.24-1.2-3.28-2.79-3.28-1.29 0-1.86.71-2.18 1.2V10h-2.67c.04.75 0 8.34 0 8.34h2.67v-4.66c0-.25.02-.5.09-.68.2-.5.65-1.01 1.4-1.01.99 0 1.38.76 1.38 1.86v4.49h2.1"/></svg></a>
+          <a href="https://twitter.com/psgtech" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-9 h-9 rounded-lg bg-white/10 border border-sky-300/30 text-sky-200 hover:bg-sky-400 hover:text-[#091B42] flex items-center justify-center transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.5 22H2.4l7.7-8.8L1.9 2h6.8l4.7 6.2L18.9 2zm-1.2 18h1.7L7.4 3.9H5.6L17.7 20z"/></svg></a>
+          <a href="https://www.facebook.com/psgtech/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/10 border border-sky-300/30 text-sky-200 hover:bg-sky-400 hover:text-[#091B42] flex items-center justify-center transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.8v8h3.2z"/></svg></a>
+          <a href="https://www.instagram.com/psgtech_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/10 border border-sky-300/30 text-sky-200 hover:bg-sky-400 hover:text-[#091B42] flex items-center justify-center transition-all"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.youtube.com/@PSGCollegeofTechnology" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-white/10 border border-sky-300/30 text-sky-200 hover:bg-sky-400 hover:text-[#091B42] flex items-center justify-center transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 00-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 002.4 7.2 28 28 0 002 12a28 28 0 00.4 4.8 2.7 2.7 0 001.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 001.9-1.9A28 28 0 0022 12a28 28 0 00-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></a>
         </div>
       </div>
 
-      <!-- Gold Diamond & Social Icon Squares -->
-      <div class="pt-4 space-y-5">
-        <div class="footer-full-only flex justify-center"><span class="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]/70"></span></div>
-        <div class="flex items-center justify-center gap-3.5">
-          <a href="https://www.linkedin.com/school/psg-college-of-technology/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-          </a>
-          <a href="https://twitter.com/psgtech" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
-          </a>
-          <a href="https://www.facebook.com/psgtech/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 008.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/psgtech_official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="https://www.youtube.com/@PSGCollegeofTechnology" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 border border-white/15 bg-white/[0.03] hover:border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.58 7.19a2.75 2.75 0 00-1.94-1.94C17.93 4.8 12 4.8 12 4.8s-5.93 0-7.64.45a2.75 2.75 0 00-1.94 1.94A28.7 28.7 0 002 12a28.7 28.7 0 00.42 4.81 2.75 2.75 0 001.94 1.94c1.71.45 7.64.45 7.64.45s5.93 0 7.64-.45a2.75 2.75 0 001.94-1.94A28.7 28.7 0 0022 12a28.7 28.7 0 00-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></svg>
-          </a>
+      <div class="shrink-0">
+        <div class="text-sm font-bold uppercase tracking-[0.18em] text-sky-300 mb-4" style="font-family: Georgia, Cambria, serif;">The College</div>
+        <ul class="space-y-3 text-[15px]">
+          <li><button onclick="navigateTo('cluster','about')" class="ft-link">About us</button></li>
+          <li><button onclick="navigateTo('leadership')" class="ft-link">Leadership</button></li>
+          <li><button onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})" class="ft-link">Our journey</button></li>
+          <li><a href="https://www.psgsonscharities.org/" target="_blank" rel="noopener noreferrer" class="ft-link">PSG &amp; Sons' Charities</a></li>
+        </ul>
+      </div>
+      <div class="shrink-0">
+        <div class="text-sm font-bold uppercase tracking-[0.18em] text-sky-300 mb-4" style="font-family: Georgia, Cambria, serif;">Study</div>
+        <ul class="space-y-3 text-[15px]">
+          <li><button onclick="navigateTo('cluster','academics')" class="ft-link">Academics</button></li>
+          <li><button onclick="navigateTo('cluster','admissions')" class="ft-link">Admissions</button></li>
+          <li><button onclick="navigateTo('cluster','research')" class="ft-link">Research</button></li>
+          <li><button onclick="navigateTo('cluster','campus')" class="ft-link">Placements &amp; Campus</button></li>
+        </ul>
+      </div>
+      <div class="shrink-0">
+        <div class="text-sm font-bold uppercase tracking-[0.18em] text-sky-300 mb-4" style="font-family: Georgia, Cambria, serif;">Quick Access</div>
+        <ul class="space-y-3 text-[15px]">
+          <li><button onclick="navigateTo('portal','student')" class="ft-link">Student portal</button></li>
+          <li><button onclick="navigateTo('portal','parent')" class="ft-link">Parent portal</button></li>
+          <li><button onclick="navigateTo('portal','staff')" class="ft-link">Staff intranet</button></li>
+          <li><button onclick="navigateTo('cluster','quality')" class="ft-link">Disclosures</button></li>
+        </ul>
+      </div>
+      <div class="w-full md:w-[290px] lg:w-[310px] shrink-0 space-y-4">
+        <div class="text-sm font-bold uppercase tracking-[0.18em] text-sky-300" style="font-family: Georgia, Cambria, serif;">Location &amp; Contact</div>
+        <div class="rounded-2xl bg-[#071638]/75 border border-sky-300/25 p-4 space-y-3.5 shadow-xl">
+          <div class="flex items-start gap-2.5 text-sm text-blue-50 leading-relaxed">
+            <span class="w-7 h-7 rounded-lg bg-sky-400/15 border border-sky-300/30 flex items-center justify-center shrink-0 mt-0.5 text-sky-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            </span>
+            <div>
+              <div class="font-semibold text-white">PSG College of Technology</div>
+              <div class="text-blue-100/80 text-[13px]">Avinashi Road, Peelamedu, Coimbatore 641004, TN</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <a href="https://maps.google.com/?q=PSG+College+of+Technology+Peelamedu+Coimbatore" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-400/15 hover:bg-sky-400 border border-sky-300/35 text-sky-200 hover:text-[#091B42] text-xs font-bold text-center whitespace-nowrap transition-all">Campus Map ↗</a>
+            <a href="https://www.google.com/maps/dir//PSG+College+of+Technology+Coimbatore" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white border border-white/25 text-white hover:text-[#091B42] text-xs font-bold text-center whitespace-nowrap transition-all">Directions ↗</a>
+          </div>
+        </div>
+        <div class="space-y-2 text-[14.5px]">
+          <p><a href="tel:+914222572177" class="ft-link flex items-center gap-2.5"><span class="text-sky-300">☎</span><span>+91 422 257 2177</span></a></p>
+          <p><a href="mailto:principal@psgtech.ac.in" class="ft-link flex items-center gap-2.5"><span class="text-sky-300">✉</span><span>principal@psgtech.ac.in</span></a></p>
         </div>
       </div>
     </div>
-
-    <!-- Subtle Gold-Ruled Institutional Quick Links Bar -->
-    <div class="footer-full-only max-w-7xl mx-auto w-full mt-10 pt-6 border-t border-[#D4AF37]/20 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-slate-400">
-      <button onclick="navigateTo('departments')" class="hover:text-[#D4AF37] cursor-pointer transition-colors">25 Academic Departments</button>
-      <span class="text-[#D4AF37]/40">•</span>
-      <button onclick="navigateTo('portal', 'student')" class="hover:text-[#D4AF37] cursor-pointer transition-colors">Student Portal</button>
-      <span class="text-[#D4AF37]/40">•</span>
-      <button onclick="navigateTo('portal', 'parent')" class="hover:text-[#D4AF37] cursor-pointer transition-colors">Parent Portal</button>
-      <span class="text-[#D4AF37]/40">•</span>
-      <button onclick="navigateTo('leadership')" class="text-[#D4AF37] hover:underline cursor-pointer">Leadership, Deans &amp; Faculty</button>
-      <span class="text-[#D4AF37]/40">•</span>
-      <button onclick="navigateTo('cluster', 'quality')" class="hover:text-[#D4AF37] cursor-pointer transition-colors">AICTE / AU / UGC Approvals</button>
-      <span class="text-[#D4AF37]/40">•</span>
-      <a href="https://psgtech.edu/MandatoryCommittee.php" target="_blank" rel="noopener noreferrer" class="hover:text-[#D4AF37] transition-colors">Mandatory Committees</a>
-      <span class="text-[#D4AF37]/40">•</span>
-      <a href="https://www.psgsonscharities.org/" target="_blank" rel="noopener noreferrer" class="hover:text-[#D4AF37] transition-colors">PSG &amp; Sons' Charities</a>
+    <div class="border-t border-sky-300/20 bg-[#071533]/70">
+      <div class="w-full max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 py-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-blue-200/80">
+        <span>© PSG College of Technology, Coimbatore. All rights reserved.</span>
+        <a href="https://psgtech.edu/MandatoryCommittee.php" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white hover:underline font-medium">Mandatory Committees ↗</a>
+      </div>
     </div>
   </footer>
 
-  <!-- COMMAND PALETTE SEARCH OVERLAY (Ctrl+K) -->
-  <div id="cmdModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-start justify-center pt-20 p-4" onclick="if(event.target===this) closeCommand()">
-    <div class="w-full max-w-xl rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-2xl overflow-hidden">
-      <div class="flex items-center gap-3 px-4 py-3 border-b border-slate-200">
-        <input id="cmdInput" type="text" placeholder="Search 25 departments, portals, committees, research centres..." class="flex-1 text-sm bg-transparent focus:outline-none text-slate-900" />
-        <button onclick="closeCommand()" class="text-xs px-2 py-1 rounded bg-slate-100 text-slate-500 cursor-pointer">ESC</button>
-      </div>
-      <div id="cmdResults" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
-    </div>
-  </div>
 
-  <!-- HANGING HOT-AIR BALLOON NEWS & UPDATES NOTIFICATION (Left Corner — Zero Collision with Login) -->
-  <div id="updatesCorner" class="fixed top-[72px] left-6 z-40 flex flex-col items-start">
-    <!-- Hanging String -->
-    <div class="w-0.5 h-5 bg-gradient-to-b from-slate-300 to-amber-400 ml-10"></div>
-    <!-- Hanging Hot-Air Balloon Trigger -->
-    <button onclick="toggleUpdates()" title="Campus News & Updates" class="balloon-bob group relative flex flex-col items-center cursor-pointer focus:outline-none">
-      <div class="relative flex flex-col items-center">
-        <!-- Enlarged SVG Hot-Air Balloon -->
-        <svg class="w-20 h-24 drop-shadow-xl group-hover:scale-105 transition-transform" viewBox="0 0 64 76" fill="none">
-          <defs>
-            <linearGradient id="balGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F59E0B"/>
-              <stop offset="50%" stop-color="#EF4444"/>
-              <stop offset="100%" stop-color="#2563EB"/>
-            </linearGradient>
-          </defs>
-          <path d="M32 4C17 4 8 15 8 28c0 12 10 21 17 28h14c7-7 17-16 17-28C56 15 47 4 32 4z" fill="url(#balGrad)" stroke="#FFFFFF" stroke-width="2"/>
-          <path d="M32 4c-7 0-12 11-12 24 0 11 5 20 8 28h8c3-8 8-17 8-28C44 15 39 4 32 4z" fill="#FFFFFF" fill-opacity="0.18"/>
-          <line x1="25" y1="56" x2="27" y2="62" stroke="#94A3B8" stroke-width="1.8"/>
-          <line x1="39" y1="56" x2="37" y2="62" stroke="#94A3B8" stroke-width="1.8"/>
-          <rect x="24" y="62" width="16" height="9" rx="2" fill="#0B2545" stroke="#FFFFFF" stroke-width="1.4"/>
-        </svg>
-        <span class="absolute -top-1 -right-2 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold tracking-wider uppercase shadow-md animate-pulse">Updates</span>
+  <!-- COMMAND PALETTE SEARCH OVERLAY (Ctrl+K — Solid Opaque) -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-[65] bg-slate-950/70 flex items-start justify-center pt-16 p-4" onclick="if(event.target===this) closeCommand()">
+    <div class="w-full max-w-xl rounded-2xl bg-white border border-slate-300 shadow-[0_28px_70px_rgba(11,37,69,0.32)] overflow-hidden page-enter">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 bg-white">
+        <svg class="w-4 h-4 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="cmdInput" type="text" placeholder="Search 25 departments, portals, leadership, research centres..." class="flex-1 text-sm bg-transparent focus:outline-none text-slate-900 placeholder:text-slate-500 font-medium" />
+        <button onclick="closeCommand()" class="text-[11px] font-semibold px-2 py-1 rounded-md bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-[#143590] transition-colors cursor-pointer">ESC</button>
       </div>
-    </button>
-
-    <!-- Popover News & Updates Panel -->
-    <div id="updatesDrawer" class="hidden mt-2 w-80 sm:w-96 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 shadow-2xl overflow-hidden page-enter">
-      <div class="px-4 py-3 bg-gradient-to-r from-[#0B2545] via-blue-700 to-indigo-600 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span class="text-xs font-bold uppercase tracking-wider">News &amp; Campus Updates</span>
-        </div>
-        <button onclick="toggleUpdates(false)" class="text-xs px-2 py-0.5 rounded hover:bg-white/15 cursor-pointer">✕</button>
-      </div>
-      <div id="updatesDrawerBody" class="p-4 max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs"></div>
-      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
-        <button onclick="toggleUpdates(false); navigateTo('events');" class="font-bold text-blue-700 hover:underline cursor-pointer">All Events &amp; Archive →</button>
-        <a href="https://psgtech.edu/course%20conducted.php" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-[#0B2545]">Workshops ↗</a>
-      </div>
+      <div id="cmdCats" class="px-4 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto divide-y divide-slate-100 text-xs bg-white"></div>
     </div>
   </div>
 
   <!-- CLEAN SCROLL-ONLY BACK TO TOP BUTTON (No Clutter on Load) -->
-  <button id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to Top" class="hidden fixed bottom-6 right-6 z-40 w-10 h-10 rounded-md bg-gradient-to-br from-[#0B2545] to-blue-700 text-white shadow-xl border border-white/25 flex items-center justify-center text-sm font-bold hover:scale-105 transition-transform cursor-pointer">
+  <button id="scrollTopBtn" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Back to Top" class="hidden fixed bottom-6 right-6 z-40 w-10 h-10 rounded-md bg-gradient-to-br from-[#143590] to-blue-700 text-white shadow-xl border border-white/25 flex items-center justify-center text-sm font-bold hover:scale-105 transition-transform cursor-pointer">
     ↑
   </button>
 
@@ -1012,7 +1035,7 @@
         desc: "Dedicated department views across 15 Engineering, 3 Science & Design, Computing, Humanities & Management streams, paired with CBCS curriculum, GRD Library & COE.",
         cta: "Explore 25 Departments →",
         action: () => navigateTo('departments'),
-        accent: "#0B2545"
+        accent: "#143590"
       },
       {
         tag: "03 / Student, Parent & Staff",
@@ -1047,10 +1070,10 @@
           <div class="relative h-44 sm:h-48 overflow-hidden bg-slate-200">
             <img src="${c.img}" alt="${c.title}" class="w-full h-full object-cover" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#061224]/80 via-transparent to-transparent"></div>
-            <span class="absolute bottom-3 left-4 px-2.5 py-0.5 rounded bg-white/95 text-[10px] font-bold uppercase tracking-wider text-[#0B2545]">${c.tag}</span>
+            <span class="absolute bottom-3 left-4 px-2.5 py-0.5 rounded bg-white/95 text-[10px] font-bold uppercase tracking-wider text-[#143590]">${c.tag}</span>
           </div>
           <div class="p-5 space-y-2.5">
-            <div class="text-base sm:text-lg font-display font-bold text-[#0B2545]">${c.title}</div>
+            <div class="text-base sm:text-lg font-display font-bold text-[#143590]">${c.title}</div>
             <div id="ecoBody_${i}"></div>
           </div>
         </div>
@@ -1093,25 +1116,6 @@
     initEcoGallery();
     setInterval(() => { if (!ecoPaused) rotateEco(1); }, 4200);
 
-    // Hot-Air Balloon Updates Corner Drawer
-    function toggleUpdates(force) {
-      const dr = document.getElementById("updatesDrawer");
-      const show = typeof force === "boolean" ? force : dr.classList.contains("hidden");
-      dr.classList.toggle("hidden", !show);
-      if (show) {
-        document.getElementById("updatesDrawerBody").innerHTML = D.announcements.map(a => `
-          <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="block py-2.5 group">
-            <div class="font-semibold text-[#0B2545] group-hover:text-blue-700 transition-colors">${a.title} ↗</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${a.meta}</div>
-          </a>
-        `).join("");
-      }
-    }
-
-    // 4. INFINITE MARQUEE
-    const marqueeItems = D.departments.map(d => `<button onclick="navigateTo('departments', '${d.code}')" class="hover:text-amber-300 transition-colors cursor-pointer">${d.name}</button>`).join(`<span class="text-slate-600">•</span>`);
-    document.getElementById("marqueeTrack").innerHTML = marqueeItems + `<span class="text-slate-600">•</span>` + marqueeItems;
-
     // 5. 3D TILT + MOUSE SPOTLIGHT ON GLASS CARDS
     document.addEventListener("mousemove", e => {
       document.querySelectorAll(".glass-card").forEach(card => {
@@ -1131,34 +1135,141 @@
       if (card) card.style.transform = "";
     });
 
-    // 6. COMMAND PALETTE SEARCH (Ctrl+K)
+    // 6. INTERACTIVE SEARCH (Live Header Bar + Ctrl+K Command Palette)
     const ALL_SEARCH = [
-      ...D.departments.map(d => ({ title: `${d.code} — Department of ${d.name}`, sub: d.degrees, run: () => navigateTo('departments', d.code) })),
-      ...D.leaders.map(l => ({ title: `Leadership: ${l.title}`, sub: "Deans, Principal, Trustees & Faculty", run: () => { activeLeader = l.id; navigateTo('leadership'); } })),
+      { title: "3D Virtual Campus Tour", sub: "Interactive 360° Campus Panorama (7 Stops)", cat: "Campus", run: () => openTour() },
+      { title: "Student Portal", sub: "eCampus, StudZone, Mail & Rules", cat: "Portals", run: () => navigateTo('portal', 'student') },
+      { title: "Parent Portal", sub: "Attendance, Grades & Fee Updates", cat: "Portals", run: () => navigateTo('portal', 'parent') },
+      { title: "Staff & Faculty Portal", sub: "Intranet, Research & Leave Management", cat: "Portals", run: () => navigateTo('portal', 'staff') },
+      { title: "All 25 Academic Departments", sub: "Engineering, Sciences & Management Matrix", cat: "Departments", run: () => navigateTo('departments') },
+      { title: "Events & Campus Chronicle", sub: "Workshops, Symposia & Platinum Jubilee", cat: "Campus", run: () => navigateTo('events') },
+      ...D.departments.map(d => ({ title: `${d.code} — Department of ${d.name}`, sub: d.degrees, cat: "Departments", run: () => navigateTo('departments', d.code) })),
+      ...D.leaders.map(l => ({ title: `Leadership: ${l.title}`, sub: "Deans, Principal, Trustees & Faculty", cat: "Leadership", run: () => { activeLeader = l.id; navigateTo('leadership'); } })),
       ...D.clusters.flatMap(c => c.groups.flatMap(g => g.links.map(([n, u]) => ({
-        title: n, sub: `${c.label} • ${g.name}`,
+        title: n, sub: `${c.label} • ${g.name}`, cat: c.id === "research" ? "Research" : c.id === "academics" ? "Departments" : "Campus",
         run: () => u === "action:departments" ? navigateTo('departments') : window.open(u, "_blank", "noopener,noreferrer")
       }))))
     ];
-    function openCommand() {
+    const SEARCH_BADGE = {
+      Departments: "bg-blue-50 text-[#143590] border-blue-200",
+      Portals: "bg-indigo-50 text-indigo-700 border-indigo-200",
+      Research: "bg-teal-50 text-teal-700 border-teal-200",
+      Leadership: "bg-amber-50 text-amber-700 border-amber-200",
+      Campus: "bg-slate-100 text-slate-700 border-slate-200"
+    };
+    const QUICK_SUGGESTIONS = ["CSE", "Portal", "3D", "Placement", "Research", "Hostel"];
+    let cmdCat = "All";
+    let headerActiveIdx = -1;
+
+    function highlightMatch(text, term) {
+      if (!term) return text;
+      const safe = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return text.replace(new RegExp(`(${safe})`, "gi"), `<mark class="bg-amber-200/80 text-slate-900 rounded px-0.5">$1</mark>`);
+    }
+
+    function getSearchHits(q, cat = "All", limit = 10) {
+      const term = q.trim().toLowerCase();
+      return ALL_SEARCH.filter(x =>
+        (cat === "All" || x.cat === cat) &&
+        (!term || x.title.toLowerCase().includes(term) || x.sub.toLowerCase().includes(term) || x.cat.toLowerCase().includes(term))
+      ).slice(0, limit);
+    }
+
+    function renderSearchRows(hits, term, onSelectPrefix, activeIdx = -1) {
+      if (!hits.length) {
+        return `<div class="p-6 text-center text-slate-400">No matches for "<span class="font-semibold text-slate-600">${term}</span>". Try CSE, Portal, or Research.</div>`;
+      }
+      return hits.map((h, i) => `
+        <button type="button" onclick="${onSelectPrefix}(${i})" class="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${i === activeIdx ? "bg-blue-50/90" : "hover:bg-slate-50"}">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate">${highlightMatch(h.title, term)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${highlightMatch(h.sub, term)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-semibold ${SEARCH_BADGE[h.cat] || SEARCH_BADGE.Campus}">${h.cat}</span>
+            <span class="text-slate-400 text-xs">↵</span>
+          </div>
+        </button>`).join("");
+    }
+
+    // Inline Header Search Bar logic
+    const hInput = document.getElementById("headerSearchInput");
+    const hDrop = document.getElementById("headerSearchDrop");
+    const hClear = document.getElementById("headerSearchClear");
+    const hKbd = document.getElementById("headerSearchKbd");
+
+    function renderHeaderSearch() {
+      const q = hInput.value;
+      const term = q.trim();
+      hClear.classList.toggle("hidden", !q.length);
+      hKbd.classList.toggle("hidden", !!q.length);
+      document.getElementById("headerSearchChips").innerHTML = `<span class="text-[11px] font-bold uppercase tracking-wider text-[#143590] mr-0.5 shrink-0">Try:</span>` +
+        QUICK_SUGGESTIONS.map(s => `<button type="button" onclick="applyHeaderChip('${s}')" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#143590] hover:text-white border border-slate-300 hover:border-[#143590] text-[11px] font-semibold text-slate-800 transition-colors cursor-pointer shrink-0">${s}</button>`).join("");
+      const hits = getSearchHits(q, "All", 8);
+      window.__headerHits = hits;
+      if (headerActiveIdx >= hits.length) headerActiveIdx = hits.length - 1;
+      document.getElementById("headerSearchResults").innerHTML = renderSearchRows(hits, term, "runHeaderHit", headerActiveIdx);
+    }
+    function applyHeaderChip(val) {
+      hInput.value = val;
+      headerActiveIdx = 0;
+      renderHeaderSearch();
+      hInput.focus();
+    }
+    function runHeaderHit(i) {
+      const hit = window.__headerHits?.[i];
+      if (!hit) return;
+      closeHeaderSearch();
+      hit.run();
+    }
+    function clearHeaderSearch() {
+      hInput.value = "";
+      headerActiveIdx = -1;
+      renderHeaderSearch();
+      hInput.focus();
+    }
+    function closeHeaderSearch() {
+      hDrop.classList.add("hidden");
+      headerActiveIdx = -1;
+    }
+    hInput.addEventListener("focus", () => { renderHeaderSearch(); hDrop.classList.remove("hidden"); });
+    hInput.addEventListener("input", () => { headerActiveIdx = 0; renderHeaderSearch(); hDrop.classList.remove("hidden"); });
+    hInput.addEventListener("keydown", e => {
+      const hits = window.__headerHits || [];
+      if (e.key === "ArrowDown") { e.preventDefault(); headerActiveIdx = (headerActiveIdx + 1) % Math.max(1, hits.length); renderHeaderSearch(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); headerActiveIdx = (headerActiveIdx - 1 + Math.max(1, hits.length)) % Math.max(1, hits.length); renderHeaderSearch(); }
+      else if (e.key === "Enter" && hits.length) { e.preventDefault(); runHeaderHit(Math.max(0, headerActiveIdx)); }
+      else if (e.key === "Escape") { closeHeaderSearch(); hInput.blur(); }
+    });
+    document.addEventListener("click", e => {
+      if (!document.getElementById("headerSearchWrap").contains(e.target)) closeHeaderSearch();
+    });
+
+    // Full Ctrl+K Command Palette
+    function openCommand(prefill = "") {
+      closeHeaderSearch();
       document.getElementById("cmdModal").classList.remove("hidden");
       const inp = document.getElementById("cmdInput");
-      inp.value = ""; inp.focus();
-      renderCmd("");
+      inp.value = prefill; inp.focus();
+      cmdCat = "All";
+      renderCmd(prefill);
     }
     function closeCommand() { document.getElementById("cmdModal").classList.add("hidden"); }
+    function setCmdCat(cat) { cmdCat = cat; renderCmd(document.getElementById("cmdInput").value); }
+    function runCmdHit(i) { closeCommand(); window.__cmdHits?.[i]?.run(); }
     function renderCmd(q) {
-      const term = q.trim().toLowerCase();
-      const hits = ALL_SEARCH.filter(x => !term || x.title.toLowerCase().includes(term) || x.sub.toLowerCase().includes(term)).slice(0, 12);
+      const cats = ["All", "Departments", "Portals", "Research", "Leadership", "Campus"];
+      document.getElementById("cmdCats").innerHTML = cats.map(c =>
+        `<button type="button" onclick="setCmdCat('${c}')" class="px-2.5 py-1 rounded-full font-semibold transition-colors cursor-pointer ${cmdCat === c ? "bg-[#143590] text-white" : "bg-white border border-slate-200 text-slate-600 hover:border-[#143590]"}">${c}</button>`
+      ).join("");
+      const hits = getSearchHits(q, cmdCat, 12);
       window.__cmdHits = hits;
-      document.getElementById("cmdResults").innerHTML = hits.length
-        ? hits.map((h, i) => `<button onclick="closeCommand(); window.__cmdHits[${i}].run();" class="w-full text-left px-4 py-2.5 hover:bg-slate-50 flex items-center justify-between cursor-pointer"><div><div class="font-semibold text-slate-900">${h.title}</div><div class="text-[11px] text-slate-500">${h.sub}</div></div><span class="text-slate-400">↵</span></button>`).join("")
-        : `<div class="p-6 text-center text-slate-400">No matches found.</div>`;
+      document.getElementById("cmdResults").innerHTML = renderSearchRows(hits, q.trim(), "runCmdHit");
     }
     document.getElementById("cmdInput").addEventListener("input", e => renderCmd(e.target.value));
     document.addEventListener("keydown", e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCommand(); }
-      if (e.key === "Escape") closeCommand();
+      if (e.key === "Escape") { closeCommand(); closeHeaderSearch(); }
     });
 
     // Scroll Progress & Helpers
@@ -1187,7 +1298,7 @@
             <span class="px-2 py-0.5 rounded bg-black/5 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">${a.meta}</span>
             <span class="text-[10px] font-mono text-slate-400">NOTICE #0${i + 1}</span>
           </div>
-          <h3 class="text-base font-serif-editorial font-semibold text-[#0B2545] leading-snug group-hover:text-blue-700 transition-colors">${a.title}</h3>
+          <h3 class="text-base font-serif-editorial font-semibold text-[#143590] leading-snug group-hover:text-blue-700 transition-colors">${a.title}</h3>
         </div>
 
         <div class="pt-3 border-t border-dashed border-slate-300 flex items-center justify-between text-xs font-bold text-blue-700">
@@ -1267,7 +1378,7 @@
       const art = TECH_ART[d.code] || TECH_ART.CSE;
       return `
         <button onclick="navigateTo('departments', '${d.code}')" class="group relative rounded-xl bg-gradient-to-br ${th.tint} border ${th.border} ${th.glow} p-2.5 text-left cursor-pointer transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between overflow-hidden ${extraClass}">
-          <div class="text-[11px] font-display font-bold text-[#0B2545] leading-tight break-words min-h-[1.75rem]">${d.name}</div>
+          <div class="text-[11px] font-display font-bold text-[#143590] leading-tight break-words min-h-[1.75rem]">${d.name}</div>
           <div class="my-1 h-14 flex items-center justify-center [&>svg]:max-h-14 [&>svg]:w-full group-hover:scale-105 transition-transform" style="color:${th.color}">
             ${art}
           </div>
@@ -1280,6 +1391,7 @@
 
     let matrixFilter = "ALL";
     function renderHomeDeptStream() {
+      if (!document.getElementById("deptMatrixContainer")) return;
       const eng = D.departments.filter(d => d.category === "Engineering");
       const sci = D.departments.filter(d => (d.category === "Science & Design" || d.category === "Sciences & Humanities") && d.code !== "AFD");
       const oth = D.departments.filter(d => ["MCA", "AFD", "MGT"].includes(d.code));
@@ -1291,7 +1403,7 @@
         { id: "OTH", label: `OTHER ACADEMIC (${oth.length})` }
       ];
       document.getElementById("homeDeptTabs").innerHTML = tabs.map(t => `
-        <button onclick="matrixFilter='${t.id}'; renderHomeDeptStream();" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider cursor-pointer transition-all ${matrixFilter === t.id ? "bg-[#0B2545] text-white shadow-md" : "bg-white/90 border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-[#0B2545]"}">${t.label}</button>
+        <button onclick="matrixFilter='${t.id}'; renderHomeDeptStream();" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider cursor-pointer transition-all ${matrixFilter === t.id ? "bg-[#143590] text-white shadow-md" : "bg-white/90 border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-[#143590]"}">${t.label}</button>
       `).join("");
 
       const container = document.getElementById("deptMatrixContainer");
@@ -1436,16 +1548,16 @@
 
     // Symbolic Icons for Navbar (Enlarged w-5 h-5)
     const NAV_ICONS = {
-      about: `<svg class="w-5 h-5 text-blue-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>`,
-      academics: `<svg class="w-5 h-5 text-indigo-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`,
-      admissions: `<svg class="w-5 h-5 text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
-      research: `<svg class="w-5 h-5 text-teal-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`,
-      campus: `<svg class="w-5 h-5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>`,
-      quality: `<svg class="w-5 h-5 text-purple-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+      about: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>`,
+      academics: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>`,
+      admissions: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+      research: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>`,
+      campus: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>`,
+      quality: `<svg class="w-5 h-5 text-[#143590] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
     };
 
     const NAV_GRADIENTS = {
-      about: { btn: "from-white/80 to-blue-50/40 text-[#0B2545] hover:from-blue-500/15 hover:to-sky-500/20", active: "from-blue-500/20 to-sky-500/25 text-blue-900", bar: "bg-blue-600", head: "from-blue-50 to-sky-100/80 text-blue-950" },
+      about: { btn: "from-white/80 to-blue-50/40 text-[#143590] hover:from-blue-500/15 hover:to-sky-500/20", active: "from-blue-500/20 to-sky-500/25 text-blue-900", bar: "bg-blue-600", head: "from-blue-50 to-sky-100/80 text-blue-950" },
       academics: { btn: "from-white/80 to-purple-50/40 text-purple-950 hover:from-purple-500/15 hover:to-fuchsia-500/20", active: "from-purple-500/20 to-fuchsia-500/25 text-purple-900", bar: "bg-purple-600", head: "from-purple-50 to-fuchsia-100/80 text-purple-950" },
       admissions: { btn: "from-white/80 to-amber-50/40 text-amber-950 hover:from-amber-400/20 hover:to-orange-400/25", active: "from-amber-400/25 to-orange-400/25 text-amber-950", bar: "bg-amber-500", head: "from-amber-50 to-orange-100/80 text-amber-950" },
       research: { btn: "from-white/80 to-teal-50/40 text-teal-950 hover:from-teal-500/15 hover:to-emerald-500/20", active: "from-teal-500/20 to-emerald-500/25 text-teal-900", bar: "bg-teal-600", head: "from-emerald-50 to-teal-100/80 text-teal-950" },
@@ -1454,7 +1566,7 @@
     };
 
     const NAV_SPOTLIGHTS = {
-      about: { stat: "Est. 1951", sub: "75+ Years of Heritage & Leadership", grad: "from-sky-50 via-blue-50 to-blue-100/90 text-[#0B2545] border-r border-blue-200/70", pill: "bg-blue-600 text-white", btn: "bg-[#0B2545] text-white hover:bg-blue-700", cta: ["3D Campus Tour →", "openTour()"] },
+      about: { stat: "Est. 1951", sub: "75+ Years of Heritage & Leadership", grad: "from-sky-50 via-blue-50 to-blue-100/90 text-[#143590] border-r border-blue-200/70", pill: "bg-blue-600 text-white", btn: "bg-[#143590] text-white hover:bg-blue-700", cta: ["3D Campus Tour →", "openTour()"] },
       academics: { stat: "25 Depts", sub: "Engineering, Sciences & Management", grad: "from-violet-50 via-purple-50 to-fuchsia-100/80 text-purple-950 border-r border-purple-200/70", pill: "bg-purple-600 text-white", btn: "bg-purple-800 text-white hover:bg-purple-700", cta: ["All 25 Departments →", "navigateTo('departments')"] },
       admissions: { stat: "2026–27", sub: "B.E., B.Tech, M.E., MCA, MBA & Ph.D", grad: "from-amber-50 via-orange-50 to-amber-100/90 text-amber-950 border-r border-amber-200/70", pill: "bg-amber-600 text-white", btn: "bg-amber-800 text-white hover:bg-amber-700", cta: ["Student Portal →", "navigateTo('portal','student')"] },
       research: { stat: "18+ COEs", sub: "Funded R&D, NABL Labs & PSG-STEP", grad: "from-emerald-50 via-teal-50 to-teal-100/90 text-teal-950 border-r border-teal-200/70", pill: "bg-teal-600 text-white", btn: "bg-teal-800 text-white hover:bg-teal-700", cta: ["Explore Centres →", "navigateTo('cluster','research')"] },
@@ -1462,6 +1574,10 @@
       quality: { stat: "NAAC A++", sub: "NIRF Ranked & Statutory Disclosures", grad: "from-rose-50 via-slate-50 to-rose-100/80 text-slate-900 border-r border-rose-200/70", pill: "bg-rose-600 text-white", btn: "bg-slate-800 text-white hover:bg-rose-700", cta: ["Leadership & Deans →", "navigateTo('leadership')"] }
     };
 
+
+    // ONE-COLOUR NAV (#143590) — only Login is red
+    Object.keys(NAV_GRADIENTS).forEach(k => { NAV_GRADIENTS[k] = { btn: "from-white to-white text-[#143590] hover:from-slate-100 hover:to-slate-100", active: "from-slate-100 to-slate-100 text-[#143590]", bar: "bg-[#143590]", head: "from-[#143590] to-[#143590] text-white" }; });
+    Object.keys(NAV_SPOTLIGHTS).forEach(k => { const sp = NAV_SPOTLIGHTS[k]; sp.grad = "from-slate-50 via-slate-50 to-slate-100 text-[#143590] border-r border-slate-200"; sp.pill = "bg-[#143590] text-white"; sp.btn = "bg-[#143590] text-white hover:bg-[#0f2a73]"; });
     let activeClusterId = null;
     function renderTopNav() {
       document.getElementById("topNav").innerHTML = D.clusters.map((c, idx) => {
@@ -1480,7 +1596,7 @@
               <!-- Left Light Visual Spotlight Column -->
               <div class="col-span-5 bg-gradient-to-br ${sp.grad} p-5 flex flex-col justify-between relative overflow-hidden">
                 <div class="space-y-2 relative z-10">
-                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-slate-200/80 text-xs font-display font-bold tracking-wide text-[#0B2545] shadow-xs">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-slate-200/80 text-xs font-display font-bold tracking-wide text-[#143590] shadow-xs">
                     <span class="shrink-0">${NAV_ICONS[c.id] || ""}</span>
                     <span>${c.label}</span>
                   </div>
@@ -1498,10 +1614,10 @@
                 <div class="space-y-2">
                   <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 px-1">Featured Links</div>
                   <div class="grid grid-cols-1 gap-1.5">
-                    ${c.id === "about" ? `<button onclick="navigateTo('leadership')" class="group/item text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-300 text-[13px] font-semibold text-[#0B2545] transition-all cursor-pointer flex items-center justify-between"><span>Leadership, Deans &amp; Faculty</span><span class="text-blue-700 group-hover/item:translate-x-0.5 transition-transform">→</span></button>` : ""}
+                    ${c.id === "about" ? `<button onclick="navigateTo('leadership')" class="group/item text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-50 border border-slate-200/80 hover:border-slate-300 text-[13px] font-semibold text-[#143590] transition-all cursor-pointer flex items-center justify-between"><span>Leadership, Deans &amp; Faculty</span><span class="text-slate-700 group-hover/item:translate-x-0.5 transition-transform">→</span></button>` : ""}
                     ${c.groups[0].links.slice(0, 4).map(([n, u]) => u === "action:departments"
-                      ? `<button onclick="navigateTo('departments')" class="group/item text-left px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[13px] font-semibold text-indigo-950 transition-all cursor-pointer flex items-center justify-between"><span>${n}</span><span class="group-hover/item:translate-x-0.5 transition-transform">→</span></button>`
-                      : `<a href="${u}" target="_blank" rel="noopener noreferrer" class="group/item px-3 py-2 rounded-xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 hover:border-sky-300 text-[13px] font-semibold text-slate-800 hover:text-[#0B2545] transition-all flex items-center justify-between gap-2"><span class="truncate">${n}</span><span class="text-xs text-slate-500 group-hover/item:text-blue-700 shrink-0">↗</span></a>`
+                      ? `<button onclick="navigateTo('departments')" class="group/item text-left px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-[13px] font-semibold text-slate-950 transition-all cursor-pointer flex items-center justify-between"><span>${n}</span><span class="group-hover/item:translate-x-0.5 transition-transform">→</span></button>`
+                      : `<a href="${u}" target="_blank" rel="noopener noreferrer" class="group/item px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-50 border border-slate-200/80 hover:border-slate-300 text-[13px] font-semibold text-slate-800 hover:text-[#143590] transition-all flex items-center justify-between gap-2"><span class="truncate">${n}</span><span class="text-xs text-slate-500 group-hover/item:text-slate-700 shrink-0">↗</span></a>`
                     ).join("")}
                   </div>
                 </div>
@@ -1584,7 +1700,6 @@
     function renderDepartmentsPage(code = null) {
       selectedDeptCode = code;
       const out = document.getElementById("subpageContent");
-      const cats = ["All", "Engineering", "Science & Design", "Computing", "Sciences & Humanities", "Management"];
       if (selectedDeptCode) {
         const d = D.departments.find(x => x.code === selectedDeptCode);
         out.innerHTML = breadcrumb(`Departments / ${d.name}`) + `
@@ -1592,30 +1707,72 @@
             <button onclick="renderDepartmentsPage(null)" class="text-xs font-semibold text-blue-700 hover:underline cursor-pointer">← All 25 Departments</button>
             <div class="glass-card p-8 space-y-5">
               <div class="flex flex-wrap items-center gap-3">
-                <span class="px-3 py-1 rounded-md bg-[#0B2545] text-white text-xs font-mono font-bold">${d.code}</span>
+                <span class="px-3 py-1 rounded-md bg-[#143590] text-white text-xs font-mono font-bold">${d.code}</span>
                 <span class="px-3 py-1 rounded-md bg-white/80 border border-slate-200 text-slate-700 text-xs font-semibold">${d.category}</span>
               </div>
-              <h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545]">Department of ${d.name}</h1>
+              <h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590]">Department of ${d.name}</h1>
               <p class="text-sm text-slate-600"><strong>Programmes Offered:</strong> ${d.degrees}</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-                <a href="${d.externalUrl || "https://psgtech.edu/index.php"}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">Official Dept Portal ↗</div><div class="text-xs text-slate-500 mt-1">Department overview &amp; labs</div></a>
-                <a href="https://psgtech.edu/facultyDetails.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">Faculty Directory ↗</div><div class="text-xs text-slate-500 mt-1">Professors &amp; academic staff</div></a>
-                <a href="https://psgtech.edu/Heads.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">Head of Department ↗</div><div class="text-xs text-slate-500 mt-1">Departmental leadership</div></a>
-                <a href="https://academiccbcs.psgtech.ac.in/" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">CBCS Curriculum ↗</div><div class="text-xs text-slate-500 mt-1">Syllabus &amp; course credits</div></a>
-                <a href="https://psgtech.edu/programme_offered.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">Programmes Offered ↗</div><div class="text-xs text-slate-500 mt-1">Degree structure &amp; intake</div></a>
-                <a href="https://psgtech.edu/R&D.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#0B2545] text-sm">Department R&amp;D ↗</div><div class="text-xs text-slate-500 mt-1">Sponsored research &amp; patents</div></a>
+                <a href="${d.externalUrl || "https://psgtech.edu/index.php"}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">Official Dept Portal ↗</div><div class="text-xs text-slate-500 mt-1">Department overview &amp; labs</div></a>
+                <a href="https://psgtech.edu/facultyDetails.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">Faculty Directory ↗</div><div class="text-xs text-slate-500 mt-1">Professors &amp; academic staff</div></a>
+                <a href="https://psgtech.edu/Heads.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">Head of Department ↗</div><div class="text-xs text-slate-500 mt-1">Departmental leadership</div></a>
+                <a href="https://academiccbcs.psgtech.ac.in/" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">CBCS Curriculum ↗</div><div class="text-xs text-slate-500 mt-1">Syllabus &amp; course credits</div></a>
+                <a href="https://psgtech.edu/programme_offered.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">Programmes Offered ↗</div><div class="text-xs text-slate-500 mt-1">Degree structure &amp; intake</div></a>
+                <a href="https://psgtech.edu/R&D.php" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-[#143590] text-sm">Department R&amp;D ↗</div><div class="text-xs text-slate-500 mt-1">Sponsored research &amp; patents</div></a>
               </div>
             </div>
           </div>`;
         return;
       }
-      const list = activeDeptCat === "All" ? D.departments : D.departments.filter(d => d.category === activeDeptCat);
+      const eng = D.departments.filter(d => d.category === "Engineering");
+      const sci = D.departments.filter(d => (d.category === "Science & Design" || d.category === "Sciences & Humanities") && d.code !== "AFD");
+      const oth = D.departments.filter(d => ["MCA", "AFD", "MGT"].includes(d.code));
+      const tabs = [
+        { id: "ALL", label: "ALL (25)" },
+        { id: "ENG", label: `ENGINEERING & TECH (${eng.length})` },
+        { id: "SCI", label: `SCIENCE & HUMANITIES (${sci.length})` },
+        { id: "OTH", label: `OTHER ACADEMIC (${oth.length})` }
+      ];
+      const showEng = matrixFilter === "ALL" || matrixFilter === "ENG";
+      const showSci = matrixFilter === "ALL" || matrixFilter === "SCI";
+      const showOth = matrixFilter === "ALL" || matrixFilter === "OTH";
+
       out.innerHTML = breadcrumb("Academic Departments") + `
-        <div class="space-y-6">
-          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Academics</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545] mt-1">25 Academic Departments</h1></div>
-          <div class="flex flex-wrap gap-2">${cats.map(cat => `<button onclick="activeDeptCat='${cat}'; renderDepartmentsPage(null);" class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${activeDeptCat === cat ? "bg-[#0B2545] text-white" : "bg-white/80 border border-slate-200 text-slate-700 hover:border-[#0B2545]"}">${cat}</button>`).join("")}</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            ${list.map(d => `<button onclick="renderDepartmentsPage('${d.code}')" class="glass-card tilt-card p-5 text-left cursor-pointer"><div class="flex items-center justify-between mb-2"><span class="px-2.5 py-0.5 rounded bg-slate-100 text-[11px] font-mono font-bold text-blue-700">${d.code}</span><span class="text-[11px] text-slate-400">${d.category}</span></div><div class="text-base font-display font-bold text-[#0B2545]">${d.name}</div><div class="text-xs text-slate-500 mt-1">${d.degrees}</div></button>`).join("")}
+        <div class="rounded-3xl border border-slate-200/90 bg-gradient-to-br from-[#F8FAFC] via-white to-[#F0F7FF] p-5 md:p-7 shadow-[0_18px_50px_rgba(11,37,69,0.08)]" style="background-image: radial-gradient(circle at 12% 18%, rgba(56,189,248,0.10), transparent 38%), radial-gradient(circle at 88% 82%, rgba(167,139,250,0.09), transparent 40%), linear-gradient(to right, rgba(148,163,184,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.07) 1px, transparent 1px); background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;">
+          <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-slate-200/80">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.22em] text-blue-700">PSG College of Technology — Departments</div>
+              <h1 class="text-2xl md:text-3xl font-display font-bold text-[#0B2545] mt-0.5">All 25 Academic Departments</h1>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${tabs.map(t => `<button onclick="matrixFilter='${t.id}'; renderDepartmentsPage(null);" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold tracking-wider cursor-pointer transition-all ${matrixFilter === t.id ? "bg-[#0B2545] text-white shadow-md" : "bg-white/90 border border-slate-200 text-slate-600 hover:bg-sky-50 hover:text-[#0B2545]"}">${t.label}</button>`).join("")}
+            </div>
+          </div>
+          <div class="pt-4 grid grid-cols-1 ${matrixFilter === "ALL" ? "lg:grid-cols-12" : ""} gap-4 items-stretch">
+            ${showEng ? `
+              <div class="${matrixFilter === "ALL" ? "lg:col-span-7" : ""} flex flex-col gap-2">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-slate-600">Engineering &amp; Technology — ${eng.length} Departments</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 flex-1">
+                  ${eng.map((d, i) => deptCyberCard(d, i)).join("")}
+                </div>
+              </div>` : ""}
+            ${(showSci || showOth) ? `
+              <div class="${matrixFilter === "ALL" ? "lg:col-span-5" : ""} flex flex-col justify-between gap-3">
+                ${showSci ? `
+                  <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-slate-600">Science &amp; Humanities — ${sci.length} Departments</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      ${sci.map((d, i) => deptCyberCard(d, i + 1, d.code === "HUM" ? "col-span-2 sm:col-span-3" : "")).join("")}
+                    </div>
+                  </div>` : ""}
+                ${showOth ? `
+                  <div class="space-y-2">
+                    <div class="text-[11px] font-bold uppercase tracking-widest text-slate-600">Other Academic Departments — ${oth.length} Departments</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      ${oth.map((d, i) => deptCyberCard(d, i + 2)).join("")}
+                    </div>
+                  </div>` : ""}
+              </div>` : ""}
           </div>
         </div>`;
     }
@@ -1631,16 +1788,16 @@
       const cur = D.leaders.find(l => l.id === activeLeader);
       document.getElementById("subpageContent").innerHTML = breadcrumb("Leadership & Governance") + `
         <div class="space-y-6">
-          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Governance &amp; Faculty</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545] mt-1">Leadership, Deans &amp; Faculty Directory</h1></div>
-          <div class="flex flex-wrap gap-2">${D.leaders.map(l => `<button onclick="activeLeader='${l.id}'; renderLeadershipPage();" class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${activeLeader === l.id ? "bg-[#0B2545] text-white" : "bg-white/80 border border-slate-200 text-slate-700 hover:border-[#0B2545]"}">${l.tab}</button>`).join("")}</div>
+          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Governance &amp; Faculty</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">Leadership, Deans &amp; Faculty Directory</h1></div>
+          <div class="flex flex-wrap gap-2">${D.leaders.map(l => `<button onclick="activeLeader='${l.id}'; renderLeadershipPage();" class="px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${activeLeader === l.id ? "bg-[#143590] text-white" : "bg-white/80 border border-slate-200 text-slate-700 hover:border-[#143590]"}">${l.tab}</button>`).join("")}</div>
           <div class="glass-card p-6 space-y-5">
-            <div><h2 class="text-xl font-display font-bold text-[#0B2545]">${cur.title}</h2><p class="text-sm text-slate-500 mt-1">${META[activeLeader]}</p></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cur.items.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-sm text-[#0B2545]">${n} ↗</div><div class="text-xs text-slate-500 mt-1">Official profile, office responsibilities &amp; contact</div></a>`).join("")}</div>
+            <div><h2 class="text-xl font-display font-bold text-[#143590]">${cur.title}</h2><p class="text-sm text-slate-500 mt-1">${META[activeLeader]}</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${cur.items.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="font-display font-bold text-sm text-[#143590]">${n} ↗</div><div class="text-xs text-slate-500 mt-1">Official profile, office responsibilities &amp; contact</div></a>`).join("")}</div>
             <div class="pt-4 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span class="font-medium text-slate-600">Looking for a specific Professor or Department Head?</span>
               <div class="flex gap-2">
-                <a href="https://psgtech.edu/facultyDetails.php" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-100 font-semibold text-[#0B2545] hover:bg-slate-200">Full Faculty Roster ↗</a>
-                <button onclick="navigateTo('departments')" class="px-4 py-2 rounded-lg bg-[#0B2545] text-white font-semibold hover:bg-[#163A66] cursor-pointer">Browse 25 Departments →</button>
+                <a href="https://psgtech.edu/facultyDetails.php" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-100 font-semibold text-[#143590] hover:bg-slate-200">Full Faculty Roster ↗</a>
+                <button onclick="navigateTo('departments')" class="px-4 py-2 rounded-lg bg-[#143590] text-white font-semibold hover:bg-[#163A66] cursor-pointer">Browse 25 Departments →</button>
               </div>
             </div>
           </div>
@@ -1649,13 +1806,13 @@
 
     function renderClusterPage(id) {
       const c = D.clusters.find(x => x.id === id);
-      const extra = id === "about" ? `<div class="glass-card p-6 space-y-3"><h2 class="text-lg font-display font-bold text-[#0B2545]">Institutional Objectives</h2><ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-slate-600 list-disc pl-5">${D.welcome.objectives.map(o => `<li>${o}</li>`).join("")}</ul></div>` : "";
+      const extra = id === "about" ? `<div class="glass-card p-6 space-y-3"><h2 class="text-lg font-display font-bold text-[#143590]">Institutional Objectives</h2><ul class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-slate-600 list-disc pl-5">${D.welcome.objectives.map(o => `<li>${o}</li>`).join("")}</ul></div>` : "";
       document.getElementById("subpageContent").innerHTML = breadcrumb(c.label) + `
         <div class="space-y-6">
-          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Directory</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545] mt-1">${c.title}</h1></div>
+          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Directory</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">${c.title}</h1></div>
           ${extra}
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            ${c.groups.map(g => `<div class="glass-card p-6 space-y-3"><div class="text-xs font-bold text-[#0B2545] uppercase tracking-wider border-b border-slate-200/70 pb-2">${g.name}</div><ul class="space-y-2 text-sm">${g.links.map(([n, u]) => u === "action:departments" ? `<li><button onclick="navigateTo('departments')" class="font-semibold text-blue-700 hover:underline cursor-pointer">${n} →</button></li>` : `<li><a href="${u}" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-blue-700 hover:underline">${n} ↗</a></li>`).join("")}</ul></div>`).join("")}
+            ${c.groups.map(g => `<div class="glass-card p-6 space-y-3"><div class="text-xs font-bold text-[#143590] uppercase tracking-wider border-b border-slate-200/70 pb-2">${g.name}</div><ul class="space-y-2 text-sm">${g.links.map(([n, u]) => u === "action:departments" ? `<li><button onclick="navigateTo('departments')" class="font-semibold text-blue-700 hover:underline cursor-pointer">${n} →</button></li>` : `<li><a href="${u}" target="_blank" rel="noopener noreferrer" class="text-slate-700 hover:text-blue-700 hover:underline">${n} ↗</a></li>`).join("")}</ul></div>`).join("")}
           </div>
         </div>`;
     }
@@ -1669,14 +1826,14 @@
       student: {
         tint: "linear-gradient(180deg, rgba(240,247,255,0.72) 0%, rgba(217,238,252,0.35) 45%, rgba(203,229,250,0.22) 100%)",
         bg: "linear-gradient(135deg, #F0F7FF 0%, #D9EEFC 45%, #E7F3FD 75%, #CBE5FA 100%)",
-        p2: "#BAE6FD", p3: "#E0F2FE", p4: "#93C5FD", stroke: "#0B2545",
-        ink: "#0B2545", subInk: "",
+        p2: "#BAE6FD", p3: "#E0F2FE", p4: "#93C5FD", stroke: "#143590",
+        ink: "#143590", subInk: "",
         card: "bg-white/88 border-white shadow-[0_24px_64px_rgba(11,37,69,0.16)]",
-        badge: "text-blue-700", dot: "bg-blue-600", title: "text-[#0B2545]",
+        badge: "text-blue-700", dot: "bg-blue-600", title: "text-[#143590]",
         crestBox: "bg-sky-50 border-sky-200/80", desc: "text-slate-600",
         input: "border-slate-200 focus:border-blue-600 focus:ring-blue-600/15",
         forgot: "text-blue-700",
-        btn: "from-[#0B2545] to-[#1A3F73] hover:from-blue-700 hover:to-indigo-700"
+        btn: "from-[#143590] to-[#1A3F73] hover:from-blue-700 hover:to-indigo-700"
       },
       parent: {
         tint: "linear-gradient(180deg, rgba(255,253,245,0.75) 0%, rgba(254,243,199,0.36) 45%, rgba(253,230,138,0.22) 100%)",
@@ -1771,7 +1928,7 @@
 
               <div class="flex items-center justify-between text-xs text-slate-500 px-0.5">
                 <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-                  <input type="checkbox" class="rounded border-slate-300 text-[#0B2545]" />
+                  <input type="checkbox" class="rounded border-slate-300 text-[#143590]" />
                   <span>Remember session</span>
                 </label>
                 <button type="button" onclick="document.getElementById('forgotHint')?.classList.toggle('hidden')" class="${th.forgot} hover:underline font-semibold cursor-pointer">Forgot password?</button>
@@ -1791,11 +1948,11 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
               <div>
                 <div class="text-xs font-bold uppercase tracking-widest text-teal-700">Signed In</div>
-                <h1 class="text-3xl font-serif-editorial font-semibold text-[#0B2545]">${p.title} Dashboard</h1>
+                <h1 class="text-3xl font-serif-editorial font-semibold text-[#143590]">${p.title} Dashboard</h1>
               </div>
-              <button onclick="loggedIn['${role}']=false; renderPortalPage('${role}');" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:border-[#0B2545] cursor-pointer">Sign Out</button>
+              <button onclick="loggedIn['${role}']=false; renderPortalPage('${role}');" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:border-[#143590] cursor-pointer">Sign Out</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${p.links.map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-sky-50/60 hover:bg-white border border-slate-200 hover:border-blue-400 p-5 block shadow-xs hover:shadow-md transition-all"><div class="font-display font-bold text-sm text-[#0B2545]">${n} ↗</div><div class="text-xs text-slate-500 mt-1">${d}</div></a>`).join("")}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${p.links.map(([n, u, d]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-sky-50/60 hover:bg-white border border-slate-200 hover:border-blue-400 p-5 block shadow-xs hover:shadow-md transition-all"><div class="font-display font-bold text-sm text-[#143590]">${n} ↗</div><div class="text-xs text-slate-500 mt-1">${d}</div></a>`).join("")}</div>
           </div>`;
       }
     }
@@ -1803,8 +1960,8 @@
     function renderEventsPage() {
       document.getElementById("subpageContent").innerHTML = breadcrumb("Events & Archive") + `
         <div class="space-y-6">
-          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Campus Chronicle</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#0B2545] mt-1">Events, Conclaves &amp; Awards Archive</h1></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${D.eventsAndAwards.map(e => `<a href="${e.url}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="text-sm font-display font-bold text-[#0B2545]">${e.title} ↗</div></a>`).join("")}</div>
+          <div><div class="text-xs font-bold uppercase tracking-widest text-blue-700">Campus Chronicle</div><h1 class="text-3xl md:text-4xl font-serif-editorial font-semibold text-[#143590] mt-1">Events, Conclaves &amp; Awards Archive</h1></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${D.eventsAndAwards.map(e => `<a href="${e.url}" target="_blank" rel="noopener noreferrer" class="glass-card tilt-card p-5 block"><div class="text-sm font-display font-bold text-[#143590]">${e.title} ↗</div></a>`).join("")}</div>
         </div>`;
     }
 
@@ -1856,7 +2013,7 @@
           wordEl.textContent = target.slice(0, pos);
           if (pos >= target.length) clearInterval(wordTypeTimer);
         }
-      }, 95);
+      }, 110);
     }
     function setHeroCap(idx) {
       const caps = document.querySelectorAll(".hero-stage .hero-cap");
@@ -1867,66 +2024,137 @@
       dots.forEach((d, k) => d.classList.toggle("on", k === heroCapIdx));
       typeHeroWord(WORDS[heroCapIdx % WORDS.length]);
     }
-    setInterval(() => { setHeroCap(heroCapIdx + 1); }, 5000);
+    setInterval(() => { setHeroCap(heroCapIdx + 1); }, 8000);
   </script>
 
-  <!-- VIRTUAL CAMPUS TOUR (3D Interactive Pannellum Viewer) -->
-  <div id="tourOverlay" class="fixed inset-0 z-[70] hidden bg-black text-white">
-    <div id="tourPano" class="absolute inset-0"></div>
-    <iframe id="tourYT" class="absolute inset-0 w-full h-full hidden" title="Campus 360 video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <!-- VIRTUAL CAMPUS TOUR (Creative 3D Interactive Pannellum + Video Clipping Tour) -->
+  <div id="tourOverlay" class="fixed inset-0 z-[70] hidden bg-[#050D1E] text-white select-none">
+    <!-- Decorative Ambient Corner Glows -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl z-0"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl z-0"></div>
 
-    <!-- Left Stops Sidebar -->
-    <aside id="tourSide" class="absolute left-0 top-0 bottom-0 w-[300px] max-w-[82vw] bg-white/95 backdrop-blur-md text-slate-800 flex flex-col -translate-x-full md:translate-x-0 transition-transform duration-300 z-10 shadow-2xl">
-      <div class="px-5 py-4 flex items-center justify-between border-b border-slate-300/70">
-        <img src="/assets/logo.png" alt="PSG College of Technology" class="h-11 w-auto object-contain" onerror="this.style.display='none'" />
-        <button onclick="toggleTourList()" class="md:hidden text-2xl leading-none text-slate-500 cursor-pointer" aria-label="Hide list">✕</button>
+    <!-- 3D Panorama Canvas -->
+    <div id="tourPano" class="absolute inset-0 md:left-[310px]"></div>
+    <!-- HD Video Clipping Player -->
+    <video id="tourVideo" preload="metadata" autoplay muted loop playsinline controls class="hidden absolute inset-0 md:left-[310px] w-full md:w-[calc(100%-310px)] h-full object-cover bg-black"></video>
+    <iframe id="tourYT" class="absolute inset-0 md:left-[310px] w-full md:w-[calc(100%-310px)] h-full hidden" title="Campus 360 video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+    <!-- Decorative Glassmorphic Left Stops Sidebar -->
+    <aside id="tourSide" class="absolute left-0 top-0 bottom-0 w-[310px] max-w-[85vw] bg-gradient-to-b from-[#071530]/95 via-[#091D42]/95 to-[#061126]/98 backdrop-blur-xl text-white border-r border-sky-300/20 flex flex-col -translate-x-full md:translate-x-0 transition-transform duration-300 z-20 shadow-[12px_0_40px_rgba(0,0,0,0.45)]">
+      <div class="px-5 py-4 flex items-center justify-between border-b border-white/10 bg-white/5">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-white rounded-lg px-2 py-1 shadow"><img src="/assets/logo.png" alt="PSG College of Technology" class="h-8 w-auto object-contain" onerror="this.style.display='none'" /></div>
+        </div>
+        <button onclick="toggleTourList()" class="md:hidden text-xl leading-none text-slate-300 hover:text-white cursor-pointer" aria-label="Hide list">✕</button>
       </div>
-      <div class="px-5 pt-4 pb-2 text-xs font-bold uppercase tracking-widest text-slate-500">3D Virtual Campus Tour</div>
-      <div id="tourList" class="flex-1 overflow-y-auto"></div>
+      <div class="px-5 py-3 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-300">3D Virtual Tour</span>
+        </div>
+        <span id="tourBadgeCount" class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-[10px] font-bold text-amber-300">9 Stops</span>
+      </div>
+      <div id="tourList" class="flex-1 overflow-y-auto divide-y divide-white/5"></div>
+      <div class="p-3.5 border-t border-white/10 bg-[#050E22]/80 text-[11px] text-slate-300 flex items-center justify-between">
+        <span>Drag 3D view · Click hotspots</span>
+        <span class="text-sky-300 font-semibold">PSG Tech</span>
+      </div>
     </aside>
 
-    <button onclick="toggleTourList()" class="md:hidden absolute left-3 top-3 z-20 px-3 py-2 bg-white/90 text-[#0B2545] text-sm font-semibold rounded shadow cursor-pointer">☰ Locations</button>
-    <button onclick="closeTour()" class="absolute right-4 top-4 z-20 px-4 py-2 bg-white/95 hover:bg-white text-[#0B2545] text-sm font-bold rounded-lg shadow-lg cursor-pointer">Exit Tour ✕</button>
-
-    <!-- Bottom Caption -->
-    <div class="absolute bottom-6 left-0 md:left-[300px] right-0 z-10 px-6 pointer-events-none">
-      <div class="max-w-xl bg-black/60 backdrop-blur-md px-5 py-4 rounded-xl border border-white/15">
-        <div id="tourTitle" class="text-xl font-display font-bold"></div>
-        <div id="tourDesc" class="text-sm text-white/85 mt-1 leading-relaxed"></div>
-        <div class="text-xs text-amber-300/90 mt-2">Drag to look around in 3D · Scroll to zoom</div>
+    <!-- Top Floating HUD Controls -->
+    <div class="absolute top-4 left-4 md:left-[330px] right-4 z-20 flex items-center justify-between gap-3 pointer-events-none">
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button onclick="toggleTourList()" class="md:hidden px-3.5 py-2 rounded-xl bg-[#071530]/90 backdrop-blur-md border border-sky-300/30 text-white text-xs font-bold shadow-lg cursor-pointer">☰ Locations</button>
+        <div id="tourModePill" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#071530]/80 backdrop-blur-md border border-sky-300/30 text-xs font-semibold text-sky-200 shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="tourModeLabel">3D Interactive Panorama</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button id="tourOrbitBtn" onclick="toggleTourOrbit()" class="px-3.5 py-2 rounded-xl bg-[#071530]/85 hover:bg-[#143590] backdrop-blur-md border border-sky-300/30 text-xs font-bold text-sky-200 shadow-lg cursor-pointer transition-all">⟳ Auto-Orbit: ON</button>
+        <button onclick="tourZoom(-12)" title="Zoom In" class="hidden sm:flex w-9 h-9 rounded-xl bg-[#071530]/85 hover:bg-[#143590] backdrop-blur-md border border-white/20 text-white font-bold items-center justify-center shadow-lg cursor-pointer">+</button>
+        <button onclick="tourZoom(12)" title="Zoom Out" class="hidden sm:flex w-9 h-9 rounded-xl bg-[#071530]/85 hover:bg-[#143590] backdrop-blur-md border border-white/20 text-white font-bold items-center justify-center shadow-lg cursor-pointer">−</button>
+        <button onclick="closeTour()" class="px-4 py-2 rounded-xl bg-white hover:bg-amber-300 text-[#0B2545] text-xs sm:text-sm font-extrabold shadow-xl cursor-pointer transition-colors">Exit Tour ✕</button>
       </div>
     </div>
 
-    <!-- Prev / Next Arrows -->
-    <div class="absolute bottom-8 right-8 z-10 flex gap-3">
-      <button onclick="goTour(tourIdx-1)" class="w-12 h-12 rounded-full bg-white/95 text-[#0B2545] text-2xl font-bold hover:bg-white shadow-lg cursor-pointer" aria-label="Previous location">‹</button>
-      <button onclick="goTour(tourIdx+1)" class="w-12 h-12 rounded-full bg-white/95 text-[#0B2545] text-2xl font-bold hover:bg-white shadow-lg cursor-pointer" aria-label="Next location">›</button>
+    <!-- Bottom Caption + Interactive Thumbnail Filmstrip -->
+    <div class="absolute bottom-4 left-0 md:left-[310px] right-0 z-20 px-4 sm:px-6 pointer-events-none flex flex-col gap-3">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-xl bg-gradient-to-br from-[#071530]/90 to-[#0B2545]/85 backdrop-blur-xl px-5 py-4 rounded-2xl border border-sky-300/25 shadow-[0_18px_45px_rgba(0,0,0,0.45)] pointer-events-auto">
+          <div class="flex items-center gap-2 mb-1">
+            <span id="tourStopNum" class="px-2 py-0.5 rounded bg-amber-400 text-[#091B42] text-[10px] font-extrabold uppercase tracking-wider">Stop 01</span>
+            <span class="text-[11px] text-sky-300 font-medium">Coimbatore Campus</span>
+          </div>
+          <div id="tourTitle" class="text-xl sm:text-2xl font-serif-editorial font-semibold text-white"></div>
+          <div id="tourDesc" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></div>
+        </div>
+
+        <!-- Prev / Next Controls -->
+        <div class="flex items-center gap-2.5 pointer-events-auto">
+          <button onclick="goTour(tourIdx-1)" class="px-4 h-11 rounded-xl bg-[#071530]/90 hover:bg-white text-white hover:text-[#0B2545] border border-sky-300/30 text-sm font-bold shadow-xl cursor-pointer transition-all" aria-label="Previous location">← Prev</button>
+          <button onclick="goTour(tourIdx+1)" class="px-4 h-11 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-[#091B42] text-sm font-extrabold shadow-xl cursor-pointer transition-all" aria-label="Next location">Next →</button>
+        </div>
+      </div>
+
+      <!-- Clickable Bottom Filmstrip -->
+      <div id="tourFilmstrip" class="pointer-events-auto flex items-center gap-2 overflow-x-auto pb-1"></div>
     </div>
   </div>
 
   <script>
     const TOUR_STOPS = [
-      { group: "Main Building", children: [
-        { id: "front",   title: "Front View",     img: "/assets/tour/stop1.jpg", desc: "The heritage facade of the PSG & Sons' Charity Industrial Institute building." },
-        { id: "arch",    title: "Entrance Arch",  img: "/assets/tour/stop2.jpg", desc: "The arched main entrance and the atom-model sculpture in the forecourt." },
-        { id: "main-air",title: "From Above",     img: "/assets/tour/stop6.jpg", desc: "The twin-domed main building and its courtyard from the air." }
+      { group: "Main Heritage Campus (3D)", children: [
+        { id: "front",   title: "Front View",     img: "/assets/tour/stop1.jpg", desc: "The heritage facade of the PSG & Sons' Charity Industrial Institute building.", spots: [{ pitch: -2, yaw: 0, text: "Step into Entrance Arch →", target: "arch" }, { pitch: 18, yaw: 12, text: "Fly Up: Aerial Dome View →", target: "main-air" }] },
+        { id: "arch",    title: "Entrance Arch",  img: "/assets/tour/stop2.jpg", desc: "The arched main entrance and the atom-model sculpture in the forecourt.", spots: [{ pitch: 4, yaw: -18, text: "← Back to Front Facade", target: "front" }, { pitch: 14, yaw: 20, text: "Explore Academic Blocks →", target: "blocks" }] },
+        { id: "main-air",title: "From Above",     img: "/assets/tour/stop6.jpg", desc: "The twin-domed main building and its courtyard from the air.", spots: [{ pitch: -10, yaw: 10, text: "Campus Aerial Panorama →", target: "campus-air" }] }
       ]},
-      { id: "campus-air", title: "Campus from the Air",   img: "/assets/tour/stop3.jpg", desc: "An aerial view of the campus and the Peelamedu neighbourhood around it." },
-      { id: "blocks",     title: "Academic Blocks",       img: "/assets/tour/stop4.jpg", desc: "Teaching blocks and laboratories with rooftop solar panels." },
+      { group: "Video Clippings & Drone Flyovers", children: [
+        { id: "drone-reel", title: "Full Campus Drone Reel", video: "/assets/psg_official_hero.mp4", thumb: "/assets/campus.jpg", desc: "Continuous aerial drone & campus life video reel across PSG College of Technology." },
+        { id: "hero-clip",  title: "Peelamedu Flyover Clip",  video: "/assets/campus_hero.mp4", thumb: "/assets/psg_building_crisp.jpg", desc: "Fast cinematic flyover of the academic blocks, courtyard, and Avinashi Road corridor." }
+      ]},
+      { id: "campus-air", title: "Campus from the Air",   img: "/assets/tour/stop3.jpg", desc: "An aerial view of the campus and the Peelamedu neighbourhood around it.", spots: [{ pitch: -8, yaw: 14, text: "See Academic Blocks →", target: "blocks" }] },
+      { id: "blocks",     title: "Academic Blocks",       img: "/assets/tour/stop4.jpg", desc: "Teaching blocks and laboratories with rooftop solar panels.", spots: [{ pitch: 0, yaw: -15, text: "Department Block Signboard →", target: "dept-block" }] },
       { id: "surround",   title: "Campus & Surroundings", img: "/assets/tour/stop5.jpg", desc: "The wider campus with the Avinashi Road flyover alongside." },
       { id: "dept-block", title: "Department Block",      img: "/assets/tour/stop7.jpg", desc: "The signboard listing the departments housed in this block." }
     ];
     const TOUR_FLAT = TOUR_STOPS.flatMap(s => s.children ? s.children : [s]);
-    let tourViewer = null, tourIdx = 0;
+    let tourViewer = null, tourIdx = 0, tourAutoOrbit = true;
 
     function buildTourList() {
-      const item = (st) => `<button data-tour="${st.id}" onclick="goTour(TOUR_FLAT.findIndex(x => x.id==='${st.id}')); if (window.innerWidth < 768) toggleTourList(false);" class="tour-item block w-full text-left px-5 py-3 text-[15px] border-b border-slate-200/80 hover:bg-sky-50 cursor-pointer transition-colors">${st.title}</button>`;
+      const item = (st) => `
+        <button data-tour="${st.id}" onclick="goTour(TOUR_FLAT.findIndex(x => x.id==='${st.id}')); if (window.innerWidth < 768) toggleTourList(false);" class="tour-item flex items-center gap-3 w-full text-left px-4 py-2.5 text-sm hover:bg-white/10 cursor-pointer transition-all">
+          <img src="${st.thumb || st.img}" alt="${st.title}" class="w-12 h-9 rounded-lg object-cover border border-white/15 shrink-0" />
+          <div class="min-w-0 flex-1">
+            <div class="font-semibold truncate">${st.title}</div>
+            <div class="text-[10px] opacity-70 uppercase tracking-wider">${st.video ? "HD Video Clip" : "3D Panorama"}</div>
+          </div>
+        </button>`;
       document.getElementById("tourList").innerHTML = TOUR_STOPS.map(s => s.children
-        ? `<details open class="border-b border-slate-200/80"><summary class="px-5 py-3 text-[15px] font-bold text-[#0B2545] cursor-pointer list-none flex items-center justify-between">${s.group}<span class="text-slate-400">›</span></summary><div class="pl-3 bg-slate-50/70">${s.children.map(item).join("")}</div></details>`
+        ? `<details open><summary class="px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/5 cursor-pointer list-none flex items-center justify-between">${s.group}<span class="text-sky-300">▾</span></summary><div class="divide-y divide-white/5">${s.children.map(item).join("")}</div></details>`
         : item(s)).join("");
+      document.getElementById("tourFilmstrip").innerHTML = TOUR_FLAT.map((st, idx) => `
+        <button data-strip="${st.id}" onclick="goTour(${idx})" class="tour-strip shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#071530]/85 hover:bg-[#143590] border border-white/15 backdrop-blur-md text-left cursor-pointer transition-all">
+          <img src="${st.thumb || st.img}" alt="${st.title}" class="w-10 h-7 rounded-md object-cover" />
+          <span class="text-[11px] font-semibold text-white whitespace-nowrap">${st.title}</span>
+        </button>`).join("");
+      const cnt = document.getElementById("tourBadgeCount");
+      if (cnt) cnt.textContent = TOUR_FLAT.length + " Stops";
     }
     function toggleTourList(force) {
       document.getElementById("tourSide").classList.toggle("tour-open", typeof force === "boolean" ? force : undefined);
+    }
+    function toggleTourOrbit() {
+      tourAutoOrbit = !tourAutoOrbit;
+      const btn = document.getElementById("tourOrbitBtn");
+      if (btn) btn.textContent = tourAutoOrbit ? "⟳ Auto-Orbit: ON" : "⟳ Auto-Orbit: OFF";
+      if (tourViewer) {
+        try { tourAutoOrbit ? tourViewer.startAutoRotate(-2.2) : tourViewer.stopAutoRotate(); } catch (e) {}
+      }
+    }
+    function tourZoom(delta) {
+      if (!tourViewer) return;
+      try { tourViewer.setHfov(tourViewer.getHfov() + delta); } catch (e) {}
     }
     function openTour(id) {
       document.getElementById("tourOverlay").classList.remove("hidden");
@@ -1939,42 +2167,161 @@
       document.getElementById("tourOverlay").classList.add("hidden");
       document.body.style.overflow = "";
       if (tourViewer) { try { tourViewer.destroy(); } catch (e) {} tourViewer = null; }
+      const vid = document.getElementById("tourVideo");
+      if (vid) { vid.pause(); vid.removeAttribute("src"); vid.load(); }
       document.getElementById("tourYT").src = "";
     }
     function goTour(i) {
       tourIdx = (i + TOUR_FLAT.length) % TOUR_FLAT.length;
       const s = TOUR_FLAT[tourIdx];
-      const pano = document.getElementById("tourPano"), yt = document.getElementById("tourYT");
+      const pano = document.getElementById("tourPano"), yt = document.getElementById("tourYT"), vid = document.getElementById("tourVideo");
       if (tourViewer) { try { tourViewer.destroy(); } catch (e) {} tourViewer = null; }
       pano.innerHTML = "";
-      if (s.youtube) {
-        pano.classList.add("hidden"); yt.classList.remove("hidden");
+      vid.pause(); vid.classList.add("hidden");
+      yt.classList.add("hidden"); yt.src = "";
+      pano.classList.add("hidden");
+
+      const modeLabel = document.getElementById("tourModeLabel");
+      const orbitBtn = document.getElementById("tourOrbitBtn");
+      if (s.video) {
+        vid.src = s.video;
+        vid.classList.remove("hidden");
+        vid.play().catch(() => {});
+        if (modeLabel) modeLabel.textContent = "HD Campus Video Clip";
+        if (orbitBtn) orbitBtn.classList.add("hidden");
+      } else if (s.youtube) {
+        yt.classList.remove("hidden");
         yt.src = "https://www.youtube.com/embed/" + s.youtube + "?autoplay=1&rel=0";
+        if (modeLabel) modeLabel.textContent = "Campus Video Tour";
+        if (orbitBtn) orbitBtn.classList.add("hidden");
       } else {
-        yt.classList.add("hidden"); yt.src = ""; pano.classList.remove("hidden");
+        pano.classList.remove("hidden");
+        if (modeLabel) modeLabel.textContent = "3D Interactive Panorama";
+        if (orbitBtn) orbitBtn.classList.remove("hidden");
         const HAOV = s.full ? 360 : 110, VAOV = s.full ? 180 : 62;
-        const asp = window.innerWidth / window.innerHeight;
+        const asp = (window.innerWidth - (window.innerWidth >= 768 ? 310 : 0)) / window.innerHeight;
         const vmax = 2 * Math.atan(Math.tan(VAOV / 2 * Math.PI / 180) * asp) * 180 / Math.PI;
         const maxH = s.full ? 110 : Math.min(HAOV, vmax);
+        const hotSpots = (s.spots || []).map(sp => ({
+          pitch: sp.pitch, yaw: sp.yaw, type: "scene", text: sp.text,
+          clickHandlerFunc: () => {
+            const idx = TOUR_FLAT.findIndex(x => x.id === sp.target);
+            if (idx >= 0) goTour(idx);
+          }
+        }));
         tourViewer = pannellum.viewer("tourPano", {
           type: "equirectangular", panorama: s.pano || s.img, autoLoad: true,
-          showControls: false, compass: false, mouseZoom: true, friction: 0.12,
+          autoRotate: tourAutoOrbit ? -2.2 : 0,
+          showControls: false, compass: true, mouseZoom: true, friction: 0.12,
           haov: HAOV, vaov: VAOV,
           hfov: maxH, minHfov: 35, maxHfov: maxH,
-          yaw: 0, pitch: 0
+          yaw: 0, pitch: 0,
+          hotSpots
         });
       }
+      document.getElementById("tourStopNum").textContent = "Stop " + String(tourIdx + 1).padStart(2, "0");
       document.getElementById("tourTitle").textContent = s.title;
       document.getElementById("tourDesc").textContent = s.desc || "";
       document.querySelectorAll(".tour-item").forEach(b => {
         const on = b.dataset.tour === s.id;
-        b.classList.toggle("bg-[#0B2545]", on); b.classList.toggle("text-white", on);
+        b.classList.toggle("bg-[#143590]", on);
+        b.classList.toggle("border-l-4", on);
+        b.classList.toggle("border-amber-400", on);
+      });
+      document.querySelectorAll(".tour-strip").forEach(b => {
+        const on = b.dataset.strip === s.id;
+        b.classList.toggle("ring-2", on);
+        b.classList.toggle("ring-amber-400", on);
+        b.classList.toggle("bg-[#143590]", on);
       });
     }
     document.addEventListener("keydown", e => {
       if (document.getElementById("tourOverlay").classList.contains("hidden")) return;
       if (e.key === "Escape") closeTour();
     });
+  
+    // ===== v7: OUR JOURNEY (horizontal roadmap; pinned once, then a normal strip) =====
+    // The four founding brothers of PSG & Sons' Charities (1926). Order = left to right on the statue photo; reorder if needed.
+    const FOUNDERS = ["Venkataswamy Naidu", "Rangaswamy Naidu", "Ganga Naidu", "Narayanaswamy Naidu"];
+    const MILESTONES = [
+      { y: "1926", t: "PSG & Sons' Charities founded", d: "The trust that would build schools, hospitals and colleges is established in Coimbatore.", img: "/assets/psg_heritage_sketch.jpg" },
+      { y: "1951", t: "PSG College of Technology opens", d: "Set up beside PSG Industrial Institute, so classroom theory meets real engineering.", img: "/assets/psg_building_crisp.jpg" },
+      { y: "1958", t: "India's first variable speed electric motor", d: "Built on campus.", img: "/assets/tour/stop2.jpg" },
+      { y: "1969", t: "President's Award", d: "Shared with PSG Industrial Institute for import substitution of an electromechanical energy converter.", img: "/assets/tour/stop3.jpg" },
+      { y: "1977", t: "Silver Jubilee and autonomy", d: "The college is conferred autonomous status.", img: "/assets/tour/stop4.jpg" },
+      { y: "2000", t: "ISO 9001 certified", d: "Certification from STQC, after 18 programmes were accredited in 1997.", img: "/assets/tour/stop5.jpg" },
+      { y: "2011", t: "Diamond Jubilee", d: "Sixty years of the college.", img: "/assets/tour/stop6.jpg" },
+      { y: "2023", t: "G20 Lecture Series host", d: "The only engineering college in Tamil Nadu to host it.", img: "/assets/tour/stop7.jpg" },
+      { y: "2026", t: "Platinum Jubilee", d: "Seventy-five years of PSG Tech.", img: "/assets/75years.png", contain: true }
+    ];
+    (function () {
+      const sec = document.getElementById("journey");
+      if (!sec) return;
+      const track = document.getElementById("jTrack"),
+            bar = document.getElementById("jBar");
+      const html = [];
+      html.push(`<div class="jp jp-intro"><div><div class="yr text-6xl md:text-7xl">1926<span class="text-slate-300"> → </span>today</div>
+        <p class="mt-6 text-lg text-slate-600 leading-relaxed">Walk through the moments that built PSG Tech.</p></div></div>`);
+      MILESTONES.forEach(m => {
+        html.push(`<div class="jp jp-card"><div class="w-full h-full flex flex-col justify-center gap-5">
+          <div class="ph" ${m.contain ? 'style="background:#fff"' : ''}><img src="${m.img}" alt="${m.t}" ${m.contain ? 'style="object-fit:contain"' : ''}/></div>
+          <div><div class="yr text-5xl">${m.y}</div><div class="font-semibold text-xl text-[#143590] mt-2">${m.t}</div><p class="text-slate-600 mt-1.5 leading-relaxed">${m.d}</p></div></div></div>`);
+      });
+      track.innerHTML = html.join("");
+      const panels = [...track.querySelectorAll(".jp")];
+      let jIdx = 0, jTimer = null;
+
+      function getJourneyStops() {
+        const maxShift = Math.max(0, track.scrollWidth - window.innerWidth + 48);
+        const stops = [];
+        for (const el of panels) {
+          const s = Math.min(maxShift, Math.max(0, el.offsetLeft - 64));
+          if (!stops.length || s - stops[stops.length - 1] > 20) stops.push(s);
+          if (s >= maxShift) break;
+        }
+        return stops.length ? stops : [0];
+      }
+
+      function renderJourney() {
+        const stops = getJourneyStops();
+        if (jIdx >= stops.length) jIdx = 0;
+        if (jIdx < 0) jIdx = stops.length - 1;
+        track.style.transform = `translate3d(${-stops[jIdx]}px, 0, 0)`;
+        if (bar) bar.style.width = (((jIdx + 1) / stops.length) * 100) + "%";
+      }
+
+      function startJourneyTimer() {
+        if (jTimer) clearInterval(jTimer);
+        jTimer = setInterval(() => {
+          const stops = getJourneyStops();
+          jIdx = (jIdx + 1) % stops.length;
+          renderJourney();
+        }, 3200);
+      }
+
+      window.journeyNudge = function (dir) {
+        const stops = getJourneyStops();
+        jIdx = (jIdx + dir + stops.length) % stops.length;
+        renderJourney();
+        startJourneyTimer();
+      };
+
+      window.addEventListener("resize", renderJourney);
+      window.addEventListener("load", renderJourney);
+      renderJourney();
+      startJourneyTimer();
+    })();
+
+  
+    // Founders: fade in on scroll, then names one after another
+    (function(){
+      const box=document.getElementById("founders"); if(!box) return;
+      box.querySelectorAll(".fd-name span").forEach((el,i)=>{ const p=(FOUNDERS[i]||"").split(" "); el.innerHTML=p.length>1?p.slice(0,-1).join(" ")+"<br/>"+p[p.length-1]:(FOUNDERS[i]||""); });
+      const names=[...box.querySelectorAll(".fd-name")], img=box.querySelector(".fd-img");
+      const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect();
+        img.classList.add("on"); names.forEach((n,i)=>setTimeout(()=>n.classList.add("on"),500+i*450)); }); },{threshold:0.35});
+      io.observe(box);
+    })();
   </script>
 </body>
 </html>
